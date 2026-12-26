@@ -1,0 +1,367 @@
+# Three neighbours. Moss is old and talks to plants. Tilly makes lists. Dov compares everything to lops.
+person moss | Moss | 1 | 0.74 | Gardener. Older than the square. Forgets names on purpose, so people have to come closer.
+fact seen.moss.nook2 | Gave me the nook by the south path.
+fact seen.moss.sanct | Has been inside the Sanctuary, once, as a child.
+bond orla 2 bastian 2 pip 1 tilly 1 dov 2 fenna 1
+day 0 in_h2 sleep
+day 6 nook work
+day 11 orchard work
+day 16 hearth sit
+day 20 in_h2 sleep
+day 0 sanctuary stand ? vigil
+day 0 orchard stand ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, quest.way>=3
+day 0 sanct_gate stand ? fallen, !restored, quest.way=8
+bark | You are doing very well. Not you. The bean.
+bark | I am not slow. I am accurate.
+bark weather.pollen | Bless you. Bless you. Bless all of us.
+bark night | Things grow in the dark, you know. It is where most of it happens.
+
+== moss.first prio=60 once
+- [curious] Now, you are a new one. Do not tell me your name, I will only put it somewhere safe and lose it.
+- [smile] What do you grow?
+* Nothing yet. I've got a light, though. | honest | @affection.moss+1,trust.moss+1 | ->moss.first2
+* Impatient. | playful | @affection.moss+2 | ->moss.first3
+* Do I have to grow something? | curious | @respect.moss+1 | ->moss.first4
+== moss.first2 prio=-1
+- [glad] A light! That is the first half of a garden. The second half is waiting.
+== moss.first3 prio=-1
+- [laugh] Oh, that comes up everywhere. You want to pinch it out at the tip.
+== moss.first4 prio=-1
+- [calm] You will. People cannot help it. Mostly it is habits.
+== moss.nook prio=30 once ? done.home, seen.moss.first
+- [smile] You brought the little seed back. I heard them talking about it. They do go on.
+- [calm] That round house by the south path. With the bed. It has been standing there with its door open for a year, looking foolish. You had better have it.
+* I can't take somebody's house. | honest | @respect.moss+1 | ->moss.nook2
+* Thank you. I've never had a door before. | kind | @affection.moss+2 | ->moss.nook2
+== moss.nook2 prio=-1
+@ nook.mine=1,trust.moss+1,mem:gave_nook:moss+orla+bastian,note:The nook is mine now. Moss says it always was.
+- [calm] It was for whoever came down the hill next. We did not know who. We only knew somebody would.
+- [smile] There are four good spots in there to put things. Put things in them. A house likes to be asked its opinion.
+
+== moss.act3 prio=22 once ? heart.lit
+- [glad] The orchard woke up at four in the morning. All of it. I went out in my nightshirt to tell it to keep its voice down.
+- [calm] I have not been this tired since I was seventy.
+== moss.errand.from prio=27 ? offer.errand, errand.from.moss, seen.moss.first
+- [calm] Now, I had {item} for {to}, and here it is in my pocket, still being for them. Would your legs mind?
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.moss+1 | ->moss.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.moss+1 | ->moss.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->moss.errand.no
+== moss.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== moss.errand.go prio=-1
+- [smile] Take the long way. Things arrive better by the long way.
+== moss.errand.no prio=-1
+- [calm] Another day, then.
+== moss.errand.to prio=37 ? quest.errand=1, errand.to.moss
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.moss+1,mem:errand_plain:moss | ->moss.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.moss+2,trust.moss+1,mem:errand_why:moss | ->moss.errand.told
+== moss.errand.plain prio=-1
+- [curious] Well now. Look at that. I shall have to put it somewhere safe and lose it.
+== moss.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== moss.hub prio=0
+- [smile] Ah. It is you. I knew you by the way the clover lay down.
+-> moss.more
+== moss.more prio=-1
+- [calm] Sit, if you are sitting.
+* What is the Sanctuary? | curious | ->moss.sanct
+* Was the village always this quiet? | curious | ->moss.quiet
+* Do you have any advice? | playful | ->moss.advice
+* How are your beans? | kind | ->moss.beans
+* I should go. | honest | ->moss.bye
+== moss.sanct prio=-1
+- [calm] The round roof up north. When I was as high as a cabbage they walked us up there and let us each tell it one thing.
+- [smile] It remembers, they said. Everything kind that anybody does. I told it about a beetle I had moved off the path.
+* Does it still remember, do you think? | curious | @affection.moss+1 | ->moss.sanct2
+* What if it goes out? | blunt | @respect.moss+1 | ->moss.sanct3
+== moss.sanct2 prio=-1
+- [smile] The beetle does. So that is one of us.
+== moss.sanct3 prio=-1
+- [calm] Then we shall have to remember for it. We are not very good at it. But there are a lot of us.
+== moss.quiet prio=-1
+- [calm] No. We used to be dreadful. Singing on the bridge. Somebody's goat.
+- [sad] Then one night three people each decided it was their fault, and were too polite to mention it. You would not believe how quiet polite is.
+== moss.advice prio=-1
+- [calm] Water in the morning. Apologise in the evening. Not the other way about, it rots the roots.
+== moss.beans prio=-1
+- [laugh] Do not ask in front of them. The one on the left thinks it is a rose.
+== moss.bye prio=-1
+- [smile] So you should. Mind the clover.
+
+person tilly | Tilly | 2 | 1.16 | Keeps the lamps, the lists, and Pip.
+fact quest.lamps>=100 | The lamps in the square burn all night again.
+bond pip 3 orla 1 bastian 2 dov 2 fenna 1 moss 1
+day 0 in_h0 sleep
+day 7.5 h0 work
+day 10 lamp4 work
+day 12 hearth eat
+day 14 lamp3 work
+day 17 lamp2 work
+day 19.5 hearth sit
+day 22 in_h0 sleep
+day 0 sanctuary stand ? vigil
+day 0 in_h0 sleep ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, saved.tilly
+day 0 lamp4 stand ? fallen, !restored, quest.way=8
+bark | Wicks, oil, Pip's other boot. Wicks, oil, boot.
+bark | If you see Pip, it's lunchtime. If you don't see Pip, it's nearly lunchtime.
+bark quest.lamps=1 | One's out by the bridge, too. Of course it is.
+bark night | All lit. All of them. I'm going to look again.
+
+== tilly.first prio=60 once
+- [curious] Hello, mind the ladder, that's wet, are you hungry? You look like somebody who's walked.
+* I'm all right. Can I hold something for you? | kind | @affection.tilly+2,trust.tilly+1 | ->tilly.first2
+* Do you always talk this fast? | playful | @affection.tilly+1 | ->tilly.first3
+* Who are you? | blunt | ->tilly.first4
+== tilly.first2 prio=-1
+- [glad] Oh, I like you. This. And this. And that's hot.
+-> tilly.first4
+== tilly.first3 prio=-1
+- [laugh] Only when I'm awake!
+-> tilly.first4
+== tilly.first4 prio=-1
+- [smile] Tilly. Lamps. Also Pip, who is my sister's, and mine now, and mostly the river's.
+== tilly.lamps.offer prio=30 ? offer.lamps, seen.tilly.first
+- [tired] Eight of them. Out. All in one night. I filled them myself, it's not the oil.
+- [sad] They're not broken. They've just stopped wanting to. I don't know how to put that on a list.
+* I can lend them some of mine. | kind | @quest.lamps=1,trust.tilly+1 | ->tilly.lamps.go
+* Did something go past in the night? | curious | @respect.tilly+1 | ->tilly.lamps.why
+* I'm short of light myself. | honest | @offer.lamps=0 | ->tilly.lamps.no
+== tilly.lamps.why prio=-1
+- [sad] It was very quiet. Quiet the way it gets when somebody's just left a room. I put Pip in with me.
+* I'll wake them up again. | kind | @quest.lamps=1,comfort.tilly+1 | ->tilly.lamps.go
+* I need to rest first. | honest | @offer.lamps=0 | ->tilly.lamps.no
+== tilly.lamps.go prio=-1
+- [glad] Six round the village, one down the south road, one towards the east bridge. Stand close and let them see yours. If you run low, sit by the fire. It's very generous, that fire.
+== tilly.lamps.no prio=-1
+- [calm] No, no. Sensible. You can't pour out of an empty jug. I tell everyone that. I've never tried it.
+== tilly.lamps.mid prio=29 ? quest.lamps=1
+- [curious] {lamps} so far. I'm not hovering.
+* What if each house looked after the lamp by its own door? | kind | ?lamps.lit>=3, quests.done>=1 | @quest.lamps=101,respect.tilly+2,trust.tilly+1,mem:lamp_share:tilly+moss+dov+bastian,off.lamp0=0,off.lamp1=0,off.lamp2=0,off.lamp3=0,off.lamp4=0,off.lamp5=0,off.lamp6=0,off.lamp7=0 | ->tilly.lamps.share
+* Still working on it. | honest | ->tilly.lamps.still
+* You are hovering a bit. | playful | @affection.tilly+1 | ->tilly.lamps.still
+== tilly.lamps.still prio=-1
+- [smile] I'm just standing in different places near you.
+== tilly.lamps.share prio=-1
+- [wide] But that's my... I do the lamps.
+~ She looks at the ladder. She looks, for some reason, at her own two hands.
+- [sad] I do all the lamps. Every night. I haven't sat down after supper since my sister went.
+- [glad] They'd do it, wouldn't they? If I asked. I never thought it was a thing you could ask.
+~ By dusk there is somebody at every post. Dov lights his with his eyes shut. Moss has a long talk with hers first.
+== tilly.lamps.end prio=36 ? quest.lamps=2
+~ Tilly is standing in the middle of the square with her list. Every line on it is crossed out, and she does not know what to do with her pencil.
+- [glad] All eight. I counted from here. I counted from over there, too.
+* Go and sit down, Tilly. | kind | @quest.lamps=100,comfort.tilly+2,affection.tilly+1,mem:lamps_lit:tilly+pip+orla+dov | ->tilly.lamps.sit
+* They looked glad to be asked. | honest | @quest.lamps=100,trust.tilly+2,mem:lamps_lit:tilly+pip+orla+dov | ->tilly.lamps.glad
+== tilly.lamps.sit prio=-1
+- [laugh] Sit! Listen to it! ...Where? No, you're right. Where do people sit?
+== tilly.lamps.glad prio=-1
+- [smile] They're like Pip. You can't tell them to. You can only be nearby and be bright about it.
+== tilly.pip prio=34 once ? quest.bell>=100, quest.bell<103, seen.tilly.first
+- [sad] Orla told me about the clapper. Under MY step. I sweep that step.
+- [calm] You were kind about it, she says. Pip doesn't get a lot of people being kind about it. I'm writing you down.
+@ trust.tilly+2
+== tilly.act3 prio=21 once ? heart.lit
+- [glad] I lit the bridge lamp and there was one on the other side already lit. I didn't light that one. Nobody lit that one!
+== tilly.errand.from prio=27 ? offer.errand, errand.from.tilly, seen.tilly.first
+- [calm] While you're up, and you look like you're up, could {to} have {item}?
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.tilly+1 | ->tilly.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.tilly+1 | ->tilly.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->tilly.errand.no
+== tilly.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== tilly.errand.go prio=-1
+- [smile] Lovely, that's a line crossed out, that's the best feeling there is.
+== tilly.errand.no prio=-1
+- [calm] Another day, then.
+== tilly.errand.to prio=37 ? quest.errand=1, errand.to.tilly
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.tilly+1,mem:errand_plain:tilly | ->tilly.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.tilly+2,trust.tilly+1,mem:errand_why:tilly | ->tilly.errand.told
+== tilly.errand.plain prio=-1
+- [curious] Oh! That's not on the list. I'll put it on the list, and then I can cross it off.
+== tilly.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== tilly.hub prio=0
+- [smile] Hello, hello. I've got about four minutes.
+-> tilly.more
+== tilly.more prio=-1
+- [calm] What is it?
+* How is Pip? | kind | ->tilly.howpip
+* What's on the list today? | playful | ->tilly.list
+* What happened the night the Heart Lamp went out? | curious | ->tilly.night
+* That's all. Get some rest. | kind | ->tilly.bye
+== tilly.howpip prio=-1
+- [calm] Counting. When it's windy it counts louder. I used to say stop that. Now I ask what the number is.
+== tilly.list prio=-1
+- [glad] Wicks. Oil. Socks. "Be less worried", but I keep moving that one to tomorrow.
+== tilly.night prio=-1
+- [sad] I was out on the ladder. I saw Bastian in his doorway and I thought, well, he'll have told Orla. So I went in and held on to Pip.
+- [calm] I've never said that to anybody. I don't know why I said it to you. It's that light.
+@ comfort.tilly+1,mem:tilly_said:tilly
+== tilly.bye prio=-1
+- [smile] I'll put it on the list!
+
+person dov | Dov | 0 | 0.80 | Keeps the lops in the south pasture. Not in a hurry about anything.
+fact done.lost | Knows I can be trusted with a frightened animal.
+bond tilly 2 bastian 2 pip 2 moss 2 orla 1 fenna 1
+day 0 in_h2 sleep
+day 6 pasture work
+day 12.5 pasture eat
+day 14 pasture work
+day 18.5 hearth sit
+day 21 in_h2 sleep
+day 0 sanctuary stand ? vigil
+day 0 hearth sit ? fallen, !restored
+day 0 lamp7 stand ? fallen, !restored, quest.way=8
+bark | Mm.
+bark | That one's got opinions.
+bark | Walk slow. They like slow.
+bark weather.rain | Wet lop smells like a wet lop.
+bark quest.lost=1 | One short. I can feel it. Like a missing tooth.
+
+== dov.first prio=60 once
+~ A large man is sitting very still, with a lop asleep on each foot.
+- [calm] Can't get up.
+* I'll sit down, then. | kind | @affection.dov+2,comfort.dov+1 | ->dov.first2
+* How long have you been there? | playful | @affection.dov+1 | ->dov.first3
+* (Hold out a hand to the lop, slowly.) | kind | @trust.dov+2 | ->dov.first4
+== dov.first2 prio=-1
+- [smile] Mm. Good.
+~ That seems to be the conversation. It is a nice one.
+- Dov.
+== dov.first3 prio=-1
+- [calm] What day is it?
+- [smile] Dov. That's me. These are Left and Right.
+== dov.first4 prio=-1
+~ The lop smells your fingers, sneezes, and puts its whole chin into your palm.
+- [wide] Huh. Left doesn't do that.
+- [smile] I'm Dov.
+== dov.lost.offer prio=30 ? offer.lost, seen.dov.first
+- [sad] One short.
+- [calm] Button. Small, pinkish. Follows things. Butterflies, mostly. Doesn't check where they're going.
+* Where did you see Button last? | curious | @quest.lost=1,trust.dov+1 | ->dov.lost.go
+* I'll keep an eye out, but I can't promise. | honest | @quest.lost=1,respect.dov+1 | ->dov.lost.go
+* Not right now, Dov. | honest | @offer.lost=0 | ->dov.lost.no
+== dov.lost.go prio=-1
+- [calm] {place}
+- Go in quiet. No running, light down low. You'll hear it calling before you see it. Then you just be a slow thing, and it'll come.
+== dov.lost.no prio=-1
+- [calm] Mm. I'll go after supper.
+== dov.lost.mid prio=28 ? quest.lost>=1, quest.lost<3
+- [calm] {place}
+- [sad] Hope it's not raining there.
+== dov.lost.end prio=36 ? quest.lost=3
+~ Button is asleep on Dov's lap. Dov has the expression of a man guarding a crown.
+- [glad] It smells of you. It wasn't scared, then.
+* It fell asleep twice on the way. | playful | @quest.lost=100,affection.dov+2,item.felt+1,mem:button_home:dov+tilly+pip | ->dov.lost.end2
+* It was scared. So was I, a bit. | honest | @quest.lost=100,trust.dov+2,item.felt+1,mem:button_home:dov+tilly+pip | ->dov.lost.end3
+== dov.lost.end2 prio=-1
+- [laugh] That's Button.
+~ He gives you a tuft of combed felt, as if it were money. Here, it may be.
+== dov.lost.end3 prio=-1
+- [calm] Mm. That's the way round it goes. Two scared things walking together isn't two scared things.
+~ He gives you a tuft of combed felt, and pats your hand flat over it.
+== dov.act3 prio=21 once ? heart.lit
+- [wide] They went over the bridge. On their own. All of them. I just followed.
+- [glad] There's clover over there. New. They ate a circle in it.
+== dov.errand.from prio=27 ? offer.errand, errand.from.dov, seen.dov.first
+- [calm] Mm. {item}. For {to}.
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.dov+1 | ->dov.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.dov+1 | ->dov.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->dov.errand.no
+== dov.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== dov.errand.go prio=-1
+- [smile] Slow is fine.
+== dov.errand.no prio=-1
+- [calm] Another day, then.
+== dov.errand.to prio=37 ? quest.errand=1, errand.to.dov
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.dov+1,mem:errand_plain:dov | ->dov.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.dov+2,trust.dov+1,mem:errand_why:dov | ->dov.errand.told
+== dov.errand.plain prio=-1
+- [curious] Huh. For me. Mm. Good.
+== dov.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== dov.hub prio=0
+- [calm] Mm. Hello.
+-> dov.more
+== dov.more prio=-1
+- [calm] Mm?
+* What do lops like? | curious | ->dov.lops
+* Did you know Linnet? | curious | ->dov.linnet
+* (Sit quietly for a while.) | kind | ->dov.sit
+* Bye, Dov. | kind | ->dov.bye
+== dov.lops prio=-1
+- [glad] Slow. Warm. Low light. Being asked.
+- [calm] Same as people. People take longer.
+== dov.linnet prio=-1
+- [sad] She used to come and borrow one. For company out there. She'd bring it back with a ribbon on.
+- [calm] I've got nine ribbons.
+== dov.sit prio=-1
+@ comfort.dov+1
+~ You sit. A lop puts its ear across your boot. Nobody says a thing for as long as it takes a cloud to cross the pasture.
+- [peace] Good talk.
+== dov.bye prio=-1
+- [smile] Mm.
+
+# The light in the Sanctuary. No body, no day of its own. It speaks in other people's kindnesses.
+person light | The Living Light | 3 | 0.62 | It was here before the hills had names.
+== light.first prio=60 once ? !heart.lit
+~ The light does not speak. But standing near it, you find you are remembering something, and it is not yours.
+~ A beetle, on a path. A very small hand moving it out of the way.
+- [calm] warm hand. small lantern. come closer.
+* Who are you? | curious | ->light.who
+* Are you all right? | kind | @light.kind=1 | ->light.well
+* What do you want from me? | blunt | ->light.want
+== light.who prio=-1
+- [calm] what they gave me. every cup carried. every door held. i am made of it.
+-> light.east
+== light.well prio=-1
+- [wide] nobody asks that.
+- [sad] i am thinner than i was. there is a place in the east that i cannot feel.
+-> light.east
+== light.want prio=-1
+- [calm] nothing. a light does not want. it is only sad when it is not shared.
+-> light.east
+== light.east prio=-1
+- [sad] a lamp there held my hand. then it let go. since then something stands in the dark and listens.
+- [calm] do not hate it. it is made of waiting.
+== light.lit prio=40 once ? heart.lit
+~ It knows you before you reach the top step. Every petal of the great roof is a little brighter than it was.
+- [wide] you put my hand back.
+* What was the Listener? | curious | ->light.listener
+* What happened to Linnet? | curious | ->light.linnet
+== light.listener prio=-1
+- [calm] when somebody waits long enough, and nobody comes, the waiting gets up and walks. that is all it is. it borrowed ears. it was proud of the ears.
+-> light.linnet
+== light.linnet prio=-1
+- [calm] she did not run. she took the last ember out of the lamp in her two hands and carried it here, through all of that. she put it back in me.
+- [sad] she was very cold. so i closed the door, and i put her to sleep in the one warm room i have left.
+~ Somewhere below the floor, very faint, somebody turns over in bed.
+* She's alive? | honest | @linnet.known=1 | ->light.warn
+* (Put your hand on the floor.) | kind | @linnet.known=1,light.kind=1 | ->light.warn
+== light.warn prio=-1
+- [calm] asleep. if i open the room, the cold comes in with the door. and the cold is coming, small lantern. the sore was one finger. there is a hand.
+- [sad] not today. today you should go down and tell them. it is good news. they have been saving a place for some.
+@ quest.gate=100,mem:linnet_lives:light,note:Linnet is alive. The light has her asleep in its last warm room.
+== light.hub prio=0
+~ You stand in the warmth. It asks nothing of you.
+- [calm] still here. still here.
+* (Tell it something kind that happened today.) | kind | @told.light+1 | ->light.told
+* (Just stand there.) | kind
+== light.told prio=-1
+~ You tell it. It is a small thing. The light turns it over and over, like a child with a marble.
+- [glad] that one is new.

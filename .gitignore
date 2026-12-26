@@ -1,0 +1,18 @@
+# built by Unreal or by the scripts, made again on every computer
+Game/
+Lantern/Binaries/
+Lantern/Intermediate/
+Lantern/Saved/
+Lantern/DerivedDataCache/
+Lantern/Build/
+.vs/
+*.sln
+*.slnx
+*.log
+Lantern/Tools/setup_result.txt
+__pycache__/
+*.pyc
+Art/Preview/
+# the design document stays private until its owners decide otherwise
+*.docx
+~$*

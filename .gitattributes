@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+*.uasset binary
+*.umap binary
+*.fbx binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp4 binary

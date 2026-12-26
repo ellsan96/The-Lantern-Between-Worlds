@@ -1,0 +1,114 @@
+# What the people of Bellroot ask for, promise, remember and carry to each other.
+quest bell | The Tongue of the Bell | orla | mystery | 6
+offer met.orla
+needs riverbank clapper
+1@riverbank | Orla's clapper has gone. If somebody dragged it, the mud by the river kept a note.
+2@pip | Small boots, and a curl of pink wool. I know a scarf like that.
+3@orla | Pip had it. I have it now. What I say to Orla is up to me.
+100 | I told Orla the truth about the clapper, and why. The bell rings at six again.
+101 | I made Orla a clapper out of a tide shell. The bell has a new voice, and she is not sorry.
+102 | Pip gave the clapper back in person, with me standing close. The bell rings at six again.
+103 | I gave the clapper back and kept Pip's name out of it. The bell rings. Orla is waiting.
+quest quiet | The Quiet Between Two Doors | bastian | reconciliation | 5
+offer met.bastian, met.fenna
+needs hearth mill
+1@fenna | Bastian and Fenna have not spoken since the lamp. I said I would be passing the mill.
+2@bastian | I have heard Fenna's side. Bastian should hear it too, somehow.
+3@bastian | A picnic by the fire, in the evening. I need a basket. Berries and felt, at the bench by the fire.
+4@fenna | A letter, mostly crossings-out, wrapped round a warm bun. For Fenna.
+100 | Bastian and Fenna are sitting on the same side of the fire.
+101 | A letter went up the hill, and the word "Thursday" came down.
+102 | I left it alone. Nobody had told Bastian that he was allowed to not be ready.
+quest fish | Three Tin Fish | fenna | exploration | 4
+offer met.fenna
+needs vane0 vane1 vane2 mem_islet
+1@mill | Three tin fish on poles by the mill, each looking a different way. Something up in the air would like them to agree.
+2@mem_islet | The ground is breathing next to the mill. Jump into it, open your coat, and ride up to the floating rock.
+3@fenna | I could see the whole east from up there. Fenna will want to know. Or she won't.
+100 | I told Fenna what the east looks like from Linnet's rock.
+101 | I told Fenna it was fine. She did not believe me.
+quest lamps | Eight Tired Lamps | tilly | protection | 4
+offer met.tilly
+1 | Eight lamps have stopped wanting to be lit. {lamps} are awake again. Six stand round the village, one on the south road, one toward the east bridge.
+2@tilly | All eight lamps are awake. Tilly will be counting them.
+100 | All eight lamps are awake, and Tilly sat down after supper.
+101 | Every house looks after its own lamp now. Tilly did not know that was something you could ask.
+quest lost | One Short | dov | rescue | 3
+offer met.dov
+repeat
+1 | Button has wandered off again. {place} Quietly, no running, light down low.
+2@pasture | Button is following me. Back to the south pasture.
+3@dov | Button is home with the others. Dov should hear about it.
+100 | Button is back on Dov's lap, where everybody can keep an eye on it.
+quest chime | A House With No Sound | pip | crafting | 4
+offer met.pip
+needs item.shell item.wax
+1@pond | Three shells that do not match, from the pond, and a bit of wax from the moth woods. Then the bench by the fire.
+100 | There is a chime in the nook, and Pip may come and listen whenever.
+101 | Pip gave the chime to Orla. She said it was flat. She hung it up.
+102 | Pip has a chime. The first sound it made was in a small room, on purpose.
+quest errand | Something to Carry | anyone | errand | 2
+offer quests.done>=1
+repeat
+1 | I am carrying {item} from {from} to {to}.
+100 | {to} has {item}, from {from}.
+101 | {to} has {item}, and knows why {from} sent it.
+
+near fish_turns anywhere 1 again ? quest.fish=1, updraft
+@ quest.fish=2
+near fish_top mem_islet 9 again ? quest.fish=2
+@ quest.fish=3
+~ From here you can see all of it. The village, the river, the round roof in the north. And in the east, a place with no colour, like a thumbprint on a painting.
+near fish_been anywhere 1 again ? quest.fish=2, frag.4
+@ quest.fish=3
+
+promise orla_bell | orla | 3 | I would have her clapper back within three days.
+promise pip_secret | pip | 6 | I would not say who took the clapper until Pip was ready.
+promise bastian_sit | bastian | 2 | I would keep him company by the fire one evening.
+promise fenna_back | fenna | 3 | I would come back from the Sore and tell her what is there.
+
+memory asked_bell | 2 | shared | Orla asked me to find the clapper of the great bell.
+memory told_wool | 2 | private | I told Orla about the pink wool before I had asked Pip.
+memory truth_told | 4 | shared | I told Orla that Pip took the clapper, and why.
+memory secret_broken | 4 | private | I broke a pinky promise.
+memory pip_brave | 5 | shared | Pip gave the clapper back in person.
+memory half_told | 3 | private | I gave the clapper back and left something out.
+memory shell_bell | 4 | shared | I made a new voice for the great bell.
+memory pip_told | 3 | private | Pip told me about the clapper.
+memory believed_pip | 3 | private | I believed Pip about the bell going whump.
+memory charm_pip | 2 | shared | I made Pip a felt lop with one ear up.
+memory chime_nook | 2 | shared | I made a chime for the nook.
+memory chime_orla | 3 | shared | Pip gave Orla a chime.
+memory chime_pip | 2 | shared | I gave Pip the chime.
+memory orla_truth | 4 | private | I told Orla that she was not the only one blaming herself.
+memory asked_quiet | 2 | private | Bastian asked me about Fenna.
+memory fenna_side | 4 | private | I told Bastian that Linnet sent Fenna to run.
+memory left_apart | 2 | private | I told Bastian he did not have to fix it yet.
+memory picnic | 5 | shared | Bastian and Fenna sat down together, in front of everybody.
+memory letter | 3 | shared | I carried a letter up to the mill.
+memory linnet_carried | 5 | shared | I told Bastian that Linnet carried the light north.
+memory blamed_fenna | 4 | private | I told Fenna that she could have stayed.
+memory told_east | 3 | shared | I told Fenna how the east looks from above.
+memory lied_east | 3 | private | I told Fenna that the east was fine.
+memory lamp_share | 3 | shared | It was my idea that every house looks after a lamp.
+memory lamps_lit | 3 | shared | I woke all eight lamps.
+memory tilly_said | 3 | private | Tilly told me what she saw that night.
+memory button_home | 3 | shared | I brought Button home.
+memory errand_plain | 1 | shared | I carried something for a neighbour.
+memory errand_why | 2 | shared | I carried something, and the reason with it.
+
+text lost.place.1 | Went off toward the orchard, up in the south-west, after a white moth.
+text lost.place.2 | Headed for the humming stones, far down in the south-east. Likes the noise.
+text lost.place.3 | Down along the river bank, east of the square. After a frog, I think.
+text lost.place.4 | Up the mill hill, in the south-west. Following Fenna. Fenna didn't notice.
+text lost.place.5 | North, over the ridge toward the Sanctuary road. No idea why. Neither has Button.
+
+errand bastian | moss | a loaf with a bite out of it | Moss likes the crust best and is too polite to say so, so I took the first bite out of the middle | He noticed? Forty years I have been eating round the soft part.
+errand orla | pip | a thimble-sized bell | it is the first one I ever cast. It is dreadful. Somebody small should have it | It goes tink! It goes tink and it's MINE?
+errand moss | tilly | a pot with nothing in it | there is something in it. She has to not check for nine days. She needs the practice | Nine days? I can do that. I can do four of them, definitely.
+errand tilly | dov | two odd socks | his toes are out again, and he thinks I have not seen | Mm. She sees everything. Warm, though.
+errand dov | bastian | a ribbon, ironed flat | it was on a lop, the last time his sister brought one back. I had nine. He ought to have one | That is her knot. She never could do a bow. Would you just... yes. Give me a moment with it.
+errand pip | fenna | a list of numbers | they're all the things I counted today, so she can have a rest from counting | Four hundred and six daisies. That's right, actually. I checked in spring.
+errand fenna | orla | a wooden wedge | it holds a door open. Hers sticks, and I can hear it from the hill | From Fenna? She has listened to my door. All this time. Hm. It fits.
+errand tilly | bastian | a jar of lamp soot | he draws his missing eyebrow on with it, and we have all agreed never to have seen | I have no idea what this is for! None! Thank her very much!
+errand moss | orla | a bean in a matchbox | it was from Wen's row. It came up by itself this year, where nobody had planted it | ...By itself. Of course it did. He never could stay where he was put.

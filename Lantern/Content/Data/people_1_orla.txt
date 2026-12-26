@@ -1,0 +1,275 @@
+# Orla makes bells. Short sentences. Measures everything, including people. Never says "I miss him".
+person orla | Orla | 1 | 0.86 | Makes and mends the village bells. Says little and means all of it.
+fact seen.orla.wen | Her partner Wen sang the notes and she cast them.
+fact seen.orla.night | The night the Heart Lamp went out, the village heard no bell.
+fact frag.4 | She did ring it. The clapper was still wrapped in felt for mourning.
+fact done.bell | The bell rings at six again.
+bond pip 2 bastian 1 fenna -1 tilly 1 moss 2 dov 1
+day 0 in_bell sleep
+day 6.5 bell work
+day 12 hearth eat
+day 13.5 bell work
+day 17 mural stand
+day 18.5 hearth sit
+day 21 in_bell sleep
+day 0 sanctuary stand ? vigil
+day 0 in_bell sleep ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, saved.orla
+day 0 overlook stand ? fallen, !restored, quest.way=8
+bark | Hm. Flat.
+bark | Bronze remembers every hand that held it.
+bark !done.bell | Six o'clock. Nothing. Again.
+bark done.bell | A quarter tone low. He would have liked that.
+bark weather.rain | Rain is just very small bells.
+bark night | Go to bed. The dark does not need watching.
+bark quest.bell>=1, quest.bell<100 | A clapper does not walk.
+
+== orla.first prio=60 once
+@ respect.orla+1
+~ The woman does not look up. She taps a small bell with one fingernail, listens, and frowns at it.
+- [calm] You are standing in my light.
+- [curious] No. You are my light. What is that you are carrying?
+* A lantern. I found it on the hill. | honest | @trust.orla+1 | ->orla.first2
+* Is that bell broken? | curious | @respect.orla+1 | ->orla.first3
+* Good morning to you too. | playful | @affection.orla+1 | ->orla.first4
+== orla.first2 prio=-1
+- [calm] Found. Good. Most people say "it is mine" and then look at the floor.
+- The red thread on the handle. That is a sailor's knot, tied by somebody who was never a sailor.
+-> orla.first5
+== orla.first3 prio=-1
+- [calm] It is not broken. It is wrong. Broken is easier.
+- Broken, you can see where to put your hands.
+-> orla.first5
+== orla.first4 prio=-1
+~ One corner of her mouth moves, about the width of a coin.
+- [calm] Morning. There. Now we have both done it.
+-> orla.first5
+== orla.first5 prio=-1
+- Orla. I make the bells. That big one up there is also mine, and before you ask, no, it does not ring.
+
+== orla.bell.offer prio=30 ? offer.bell, seen.orla.first
+- [frown] You walk about. You look at things. I have watched you do it.
+- The great bell has lost its clapper. The tongue. The part that makes it a bell and not a bucket.
+- [calm] It was on my bench. Now it is not. It is the length of your arm and it weighs what a goose weighs.
+* I'll look for it. Where would you start? | kind | @quest.bell=1,trust.orla+1,mem:asked_bell:orla | ->orla.bell.start
+* I'll find it, and I'll have it back within three days. | honest | @quest.bell=1,promise:orla_bell,trust.orla+1,mem:asked_bell:orla | ->orla.bell.word
+* Who would steal half a bell? | curious | @respect.orla+1 | ->orla.bell.who
+* Not today. I'm sorry. | honest | @offer.bell=0 | ->orla.bell.no
+== orla.bell.who prio=-1
+- [frown] I did not say steal.
+~ She turns a file over in her hand, twice.
+- [sad] I thought steal. I did not say it. There is a difference, and I am trying to stay on the right side of it.
+* Then I'll help you stay there. Where should I look? | kind | @quest.bell=1,trust.orla+1,comfort.orla+1,mem:asked_bell:orla | ->orla.bell.start
+* I need to think about it. | honest | ->orla.bell.no
+== orla.bell.start prio=-1
+- [calm] The river. Bronze is heavy, children are small, and the bank east of the square is all mud. If anybody dragged it, the mud kept a note.
+== orla.bell.word prio=-1
+- [calm] Three days.
+~ She takes a nail and scratches three short lines into the edge of the workbench.
+- I count things. You should know that about me. Try the river first. Mud keeps notes.
+== orla.bell.no prio=-1
+- [calm] Then no. A clean no rings truer than a cracked yes.
+
+== orla.bell.wait prio=8 ? quest.bell>=1, quest.bell<3
+- [calm] Well?
+* Nothing yet. | honest | ->orla.bell.nothing
+* There were small boot prints by the river, and pink wool. | honest | ?bell.clue, !told.wool | @told.wool=1,mem:told_wool:orla,resentment.pip+1 | ->orla.bell.wool
+* Can we talk about something else? | kind | ->orla.more
+== orla.bell.nothing prio=-1
+- [calm] Nothing is also a measurement. Keep measuring.
+== orla.bell.wool prio=-1
+~ She puts the file down very gently, the way you put down something you would like to throw.
+- [cross] There is one pink scarf in this village.
+- [frown] I gave that child honey cake. On a plate.
+* You don't know why yet. Neither do I. | kind | @respect.orla+1,trust.orla+1 | ->orla.bell.wool2
+* I shouldn't have said it before I asked Pip. | sorry | @trust.orla+1 | ->orla.bell.wool2
+== orla.bell.wool2 prio=-1
+- [sad] No. I do not know why.
+- [calm] Go and find out, then. You will get an answer. I would only get a quiet child.
+
+== orla.bell.end prio=40 ? quest.bell>=3, quest.bell<100, item.clapper
+~ You set the clapper on the bench. It is wrapped in a doll's blanket. Orla does not touch it.
+- [wide] That is not how I left it. Somebody has kept it warm.
+* Pip took it. Pip wanted you to hear Wen again. | honest | ?!promised.pip_secret | @quest.bell=100,mem:truth_told:orla+pip,trust.orla+2,item.clapper=0,melody.wen=1 | ->orla.bell.honest
+* Pip took it. I promised not to tell you, and I am telling you. | honest | ?promised.pip_secret | @quest.bell=100,break:pip_secret,mem:secret_broken:pip+orla,mem:truth_told:orla+pip,trust.orla+1,respect.orla-1,item.clapper=0,melody.wen=1 | ->orla.bell.broken
+* Somebody borrowed it, and is sorry, and is standing behind the lamp post. | kind | ?bell.brave | @quest.bell=102,keep:pip_secret,mem:pip_brave:orla+pip+tilly,trust.orla+2,affection.orla+2,affection.pip+3,item.clapper=0,melody.wen=1 | ->orla.bell.together
+* It was found. Can that be enough for today? | kind | @quest.bell=103,keep:pip_secret,mem:half_told:orla,trust.orla-1,respect.orla+1,item.clapper=0 | ->orla.bell.half
+== orla.bell.wax prio=39 ? quest.bell>=1, quest.bell<100, item.clapperwax, !item.clapper
+~ You hold out the clapper you made: a tide shell the size of a fist, sealed in lantern wax.
+- [curious] That is not mine.
+* No. I made it. I don't have the old one, so I brought a new voice. | honest | @quest.bell=101,mem:shell_bell:orla+moss,respect.orla+3,affection.orla+1,item.clapperwax=0 | ->orla.bell.shell
+* It's a spare. I'm still looking for the real one. | honest | ->orla.bell.spare
+== orla.bell.spare prio=-1
+- [calm] Then keep it in your pocket and keep looking. I respect a spare.
+== orla.bell.honest prio=-1
+- [wide] Wen.
+~ She sits down on an upturned bell mould. It takes her a moment to arrange her hands.
+- [sad] He sang the note and I cast it. Forty years. He used to swing the clapper by hand, before it was hung, to hear what it would say.
+- That is all the child ever saw of him. A man making a bell laugh.
+- [calm] I was ready to be angry. I had it all laid out.
+@ bigbell,time:18
+* What will you do now? | curious | @comfort.orla+1 | ->orla.bell.after
+* (Say nothing. Sit down beside her.) | kind | @comfort.orla+2,affection.orla+1 | ->orla.bell.after
+== orla.bell.broken prio=-1
+- [sad] Then I know two things. Who, and that you are a person who breaks a word when it is heavy.
+- [calm] I might have done the same. I would also have hated it.
+@ bigbell,time:18
+-> orla.bell.after
+== orla.bell.together prio=-1
+~ The lamp post says "um".
+pip: I counted. It was eleven days. I was going to bring it back on every one of them.
+- [frown] Eleven days.
+pip: I can do how he did it. The swing. I practised. Do you want to... I can just go home.
+~ Orla holds out one hand. Not to the clapper.
+- [sad] Show me. Your elbow is too high. His was always too low. Between the two of you there is one good ringer.
+@ bigbell,time:18
+~ That evening, in Bellroot, people stop with cups halfway to their mouths.
+- [peace] You could have brought me a name. You brought me a person. I will remember the difference.
+== orla.bell.half prio=-1
+- [calm] "It was found." Hm.
+- [frown] There is a crack in that sentence. I can hear it from here.
+- [calm] But it is a careful crack. Somebody asked you to be careful. Fine. I will ring it, and I will wait.
+@ bigbell,time:18
+== orla.bell.shell prio=-1
+~ She weighs it. She flicks it. It answers with a sound like a drop falling into a deep, clean well.
+- [wide] ...That is not a bell. That is a question.
+- [smile] I have been trying to make the old sound again for a year. It did not once occur to me to stop.
+@ bigbell,time:18
+- [calm] When the bronze one turns up, tell whoever has it to keep it a while longer. I find I am not in a hurry.
+== orla.bell.after prio=-1
+- [calm] Ring it. Every evening, at six. So that anybody who is out there knows which way home is.
+- He hummed something while he worked. Five notes. You may have it. It is no use to a woman who sings like a gate.
+
+== orla.pipasks prio=34 once ? quest.bell=103, day>=2
+- [calm] The child came. This morning, by itself, before I had my boots on.
+- [smile] You knew. You left it a door and you did not push. That was better work than I gave you credit for.
+@ trust.orla+3,repair:half_told,affection.pip+2,melody.wen=1
+
+== orla.late prio=34 once ? broke.orla_bell, quest.bell<100
+- [frown] There were three lines on this bench. I have run out of lines.
+* I'm sorry. I'm still looking. | sorry | @respect.orla+1 | ->orla.late2
+* I had other things to do. | blunt | @trust.orla-1,resentment.orla+1 | ->orla.late3
+== orla.late2 prio=-1
+- [calm] I believe the second sentence. We will see about the first.
+== orla.late3 prio=-1
+- [calm] Yes. People do.
+
+== orla.truth prio=34 once ? frag.4, seen.orla.first
+~ She sees your face before you speak, and stops working.
+- [calm] You have been somewhere high. You have the look people get when they have heard something they were not meant to.
+* I saw you on the belfry stairs that night. You rang it. | honest | @trust.orla+1,comfort.orla+1 | ->orla.truth2
+* It can wait until you want to talk about it. | kind | @comfort.orla+2,trust.orla+1 | ->orla.truth.wait
+* Why did you let them think you never rang? | blunt | @respect.orla+1,comfort.orla-1 | ->orla.truth2
+== orla.truth.wait prio=-1
+~ The file goes back and forth, back and forth. Then it does not.
+- [sad] If I wait until I want to, I will be a hundred and nine.
+-> orla.truth2
+== orla.truth2 prio=-1
+- [sad] Wen had died that morning. When a ringer dies, you wrap the clapper in felt. It is only for a day. It is so the bell can be sad quietly.
+- Then the lights went, over in the east, and somebody shouted. And I ran up and I pulled that rope until my hands opened.
+- [calm] It made a sound like a boot falling on a rug.
+- [sad] I forgot the felt. That is all. It is not even a good story. I forgot, and I pulled harder, and I still did not think to look.
+* You were grieving. Nobody could have... | kind | @affection.orla+1 | ->orla.truth.kind
+* Bastian and Fenna each think it was their fault too. | honest | ?frag.3 | @told.orla.all=1,respect.orla+2,mem:orla_truth:orla | ->orla.truth.all
+* (Take her hands and look at the scars.) | kind | @comfort.orla+3,affection.orla+1 | ->orla.truth.hands
+* Linnet was out there, listening for it. | blunt | ?frag.5 | @comfort.orla-1,respect.orla+1 | ->orla.truth.linnet
+== orla.truth.kind prio=-1
+- [calm] Do not finish that. People finish that sentence for me every week, and it is always the same length.
+- [sad] But thank you for starting it.
+== orla.truth.all prio=-1
+- [wide] The baker? What did the baker do?
+~ She thinks about it for a long time.
+- [calm] Three people under one roof of blame, and each of us sure we were in there alone. What a waste of a roof.
+== orla.truth.hands prio=-1
+~ They are rough and warm, with a pale line across each palm. She lets you hold them for exactly as long as a bell takes to go quiet.
+- [peace] There. That is enough of that.
+== orla.truth.linnet prio=-1
+- [sad] I know where she was. I have known it every evening at six.
+
+== orla.act3 prio=22 once ? heart.lit
+- [wide] The east is lit. I saw it on the ceiling of my own workshop, and I thought: I am still asleep.
+- [calm] Whatever you did out there, the bronze heard it. Every bell on this wall moved by itself.
+- Go up to the Sanctuary. Someone should tell the light that we noticed.
+
+== orla.errand.from prio=27 ? offer.errand, errand.from.orla, seen.orla.first
+- [calm] You are going that way anyway. Take {item} to {to}.
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.orla+1 | ->orla.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.orla+1 | ->orla.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->orla.errand.no
+== orla.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== orla.errand.go prio=-1
+- [smile] Good. Do not drop it. Or do. It has been dropped before.
+== orla.errand.no prio=-1
+- [calm] Another day, then.
+== orla.errand.to prio=37 ? quest.errand=1, errand.to.orla
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.orla+1,mem:errand_plain:orla | ->orla.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.orla+2,trust.orla+1,mem:errand_why:orla | ->orla.errand.told
+== orla.errand.plain prio=-1
+- [curious] Hm. From {from}. I did not ask for anything. ...I will keep it.
+== orla.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== orla.hub prio=0
+- [calm] You again. Good.
+-> orla.more
+== orla.more prio=-1
+- [calm] Say it, then.
+* Who was Wen? | curious | ?!seen.orla.wen | ->orla.wen
+* Tell me about Wen again. | kind | ?seen.orla.wen, comfort.orla>=2 | ->orla.wen2
+* What happened the night the lamp went out? | curious | ?!seen.orla.night | ->orla.night
+* What do you think of Fenna? | curious | ?met.fenna, !done.quiet | ->orla.fenna
+* Bastian and Fenna are speaking again. | honest | ?done.quiet, !seen.orla.quiet | ->orla.quiet
+* Is there anything you need? | kind | ->orla.need
+* I only came to say hello. | kind | ->orla.bye
+== orla.wen prio=-1
+@ familiarity.orla+1
+- [calm] My partner. He sang the notes. I cast them.
+~ She polishes a place that is already clean.
+- [calm] That is the whole of it.
+* That doesn't sound like the whole of it. | honest | @respect.orla+1 | ->orla.wen.more
+* Thank you for telling me. | kind | @comfort.orla+1 | ->orla.wen.thanks
+== orla.wen.more prio=-1
+- [frown] No. It does not. Ask me again when you have known me longer than a loaf of bread keeps.
+== orla.wen.thanks prio=-1
+- [calm] You did not poke at it. Hm.
+== orla.wen2 prio=-1
+@ comfort.orla+1
+- [smile] He could not carry water without spilling it or a tune without improving it.
+- He mended things with red thread. Cups. Boots. Once a chair. Nothing he mended ever looked the same and nothing he mended ever broke again.
+~ She looks at the handle of your lantern, and then very carefully at something else.
+== orla.night prio=-1
+@ comfort.orla-1
+- [frown] People will tell you I never rang.
+- [calm] Some will tell you I rang late. The child will tell you it heard me. Ask all of them. Then come back and tell me which one you liked.
+* Which one is true? | blunt | @respect.orla+1 | ->orla.night2
+* I'd rather hear yours. | kind | @trust.orla+1 | ->orla.night2
+== orla.night2 prio=-1
+- [sad] That is the trouble. I believe all of them.
+== orla.fenna prio=-1
+- [frown] She runs very fast.
+- [calm] That was unkind. It is also what happened. Both of those can be in one sentence.
+== orla.quiet prio=-1
+@ affection.orla+1
+- [calm] I heard. He burned a whole tray, from laughing. She ate it.
+- [smile] It is a long time since that square smelled of anything but manners.
+== orla.need prio=-1
+- [calm] Quiet. And now and then, somebody in it.
+* Then I'll stand here for a minute. | kind | @comfort.orla+1 | ->orla.stand
+* I'll leave you the quiet, then. | playful | @affection.orla+1
+== orla.stand prio=-1
+~ You stand there for a minute. Bronze ticks as it cools. It is not an awkward minute.
+== orla.bye prio=-1
+- [calm] Hello. There. Efficient.
+
+== orla.hurt prio=12 ? resentment.orla>=4
+- [frown] I am busy.
+* I know I let you down. | sorry | ?!said.sorry.orla | @said.sorry.orla=1,resentment.orla-1 | ->orla.hurt2
+* I'll come back later. | kind
+* I still need to talk to you. | honest | ->orla.more
+== orla.hurt2 prio=-1
+- [calm] Words are the thin part of a bell. They are at the edge, where it is easy to chip.
+- Do something thick. Then come back.

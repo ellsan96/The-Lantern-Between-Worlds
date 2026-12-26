@@ -1,0 +1,243 @@
+# Fenna watches the weather from the mill. Clipped. Numbers. Never asks for anything directly.
+person fenna | Fenna | 2 | 1.04 | Watches the wind from the Counting Mill. Fast, blunt, awake.
+fact seen.fenna.first | Counts the turns of the sails, day and night.
+fact quiet.why | Linnet told her to run for help. She ran.
+fact frag.2 | She and Linnet had an agreement about the bell.
+fact quest.fish=100 | She has seen the east from above now, through my eyes.
+bond bastian -2 orla -1 pip 1 tilly 1 dov 1 moss 1
+day 0 in_h1 sleep
+day 6 mill work
+day 11 bridge_w stand
+day 14 mill work
+day 18.5 overlook stand ? !done.quiet
+day 18.5 hearth sit ? done.quiet
+day 22 in_h1 sleep
+day 0 sanctuary stand ? vigil
+day 0 start stand ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, quest.way>=2
+day 0 bridge_w stand ? fallen, !restored, quest.way>=6
+day 0 bridge_e stand ? fallen, !restored, quest.way=8
+bark | Wind's from the east. I don't like it from the east.
+bark | Four thousand and eleven. Don't talk to me. Four thousand and twelve.
+bark | You're loud. It's fine. Loud things get found.
+bark weather.fog | Can't see the bridge. I hate that.
+bark heart.lit | East wind. Smells like grass. Huh.
+bark done.quiet | His crust is structural. Tell him I said so.
+
+== fenna.first prio=60 once
+- [frown] Stop. Stand there. Did you come by the east bridge?
+* No. From the hill in the south. | honest | @trust.fenna+1 | ->fenna.first.a
+* Why? What's past the bridge? | curious | @respect.fenna+1 | ->fenna.first.b
+* You could start with hello. | blunt | @respect.fenna+1 | ->fenna.first.c
+== fenna.first.a prio=-1
+- [calm] Good. Your shoes are clean. I check shoes.
+-> fenna.first.end
+== fenna.first.b prio=-1
+- [calm] The Sore. Forty strides wider than it was in spring. I pace it out every ninth day.
+-> fenna.first.end
+== fenna.first.c prio=-1
+- [calm] Hello. Did you come by the east bridge?
+~ She waits. She really does want to know.
+- Your shoes are clean. Fine.
+-> fenna.first.end
+== fenna.first.end prio=-1
+- Fenna. I watch. If you go east, go slowly and keep that light low. It hears brightness. I can't explain it better than that.
+
+== fenna.sore prio=37 ? quest.sore=1
+- [frown] There you are. I paced it this morning. It has come sixty strides in one night. It has never done sixty.
+- It's nearly at the bridge. There's something walking in there. It stops when things are quiet. It came at me when I ran.
+* What is it afraid of? | curious | @respect.fenna+2,quest.sore=2 | ->fenna.sore.afraid
+* How do I fight it? | blunt | @quest.sore=2 | ->fenna.sore.fight
+* I'll go. What should I know? | honest | @trust.fenna+1,quest.sore=2 | ->fenna.sore.know
+== fenna.sore.afraid prio=-1
+- [wide] ...I never asked that.
+- [calm] Noise. Quick noise. Quick light. But when the mill bell-post creaks, slow, it turns its head. Like somebody who's heard their name.
+-> fenna.sore.know
+== fenna.sore.fight prio=-1
+- [frown] You don't. I threw a hatchet at it. It picked it up and gave it back.
+-> fenna.sore.know
+== fenna.sore.know prio=-1
+- [calm] Walk low. Wake the buds, it goes to look at them and you get past. The old Heart Lamp is in the middle, in the dip. If anything can push that place back, it's that.
+- [sad] If it goes wrong, run. I'm told I'm good at recommending it.
+* Will you come with me? | kind | @comfort.fenna+1 | ->fenna.sore.come
+* I'll be back. | honest | @promise:fenna_back
+== fenna.sore.come prio=-1
+- [sad] No.
+- [calm] I got as far as "yes" in my head. It's further than last year.
+* That counts. | kind | @comfort.fenna+2,promise:fenna_back
+* I'll come back and tell you what's there. | honest | @trust.fenna+1,promise:fenna_back
+
+== fenna.back prio=39 ? open.fenna_back, heart.lit
+~ Fenna is already walking toward you. She looks at your shoes, then at the rest of you, then counts your arms.
+- [wide] You're back.
+@ keep:fenna_back,affection.fenna+2,comfort.fenna+2
+- [calm] People say it. "I'll be back." I've started to hear it as "goodbye". I'm going to need a minute.
+~ She takes one. It is a whole minute. She counts it.
+
+== fenna.quiet prio=36 ? quest.quiet=1
+- [frown] Nobody passes a windmill. Bastian sent you.
+* Yes. He did. | honest | @trust.fenna+2 | ->fenna.quiet.honest
+* I was passing. | playful | @trust.fenna-1 | ->fenna.quiet.lie
+* He misses you. | kind | @comfort.fenna-1,affection.fenna+1 | ->fenna.quiet.miss
+== fenna.quiet.honest prio=-1
+- [calm] Good. If you'd lied I'd have gone back to counting.
+-> fenna.quiet.side
+== fenna.quiet.lie prio=-1
+- [frown] That's one. I'll give you one.
+-> fenna.quiet.side
+== fenna.quiet.miss prio=-1
+- [sad] He misses his sister. I'm just what's left standing where she was.
+-> fenna.quiet.side
+== fenna.quiet.side prio=-1
+- [calm] What does he say about me?
+* That you came back, and she didn't. | honest | @respect.fenna+1 | ->fenna.quiet.why
+* That it's only a hill, and he has legs. | playful | @affection.fenna+1 | ->fenna.quiet.why
+* I'd rather hear what you say. | curious | @comfort.fenna+1 | ->fenna.quiet.why
+== fenna.quiet.why prio=-1
+@ quiet.why=1,quest.quiet=2,seen.fenna.why=1
+~ The sails go round eleven times before she answers. You notice because she is counting under her breath.
+- [sad] The lamp was going. She said run, get Orla, get the bell going, I'll hold this. I said you run. She said "you're faster". It was true. That's the worst thing about it.
+- [calm] So I ran. And there was no bell. And by the time I'd turned round, there was no road.
+* You did what she asked. | kind | @comfort.fenna+1 | ->fenna.quiet.end1
+* Did you tell Bastian this? | curious | @respect.fenna+1 | ->fenna.quiet.end2
+* You could have stayed with her. | blunt | @resentment.fenna+2,comfort.fenna-2,mem:blamed_fenna:fenna | ->fenna.quiet.end3
+== fenna.quiet.end1 prio=-1
+- [frown] Yes. I did. People say it like it's a blanket.
+- [calm] ...It's a small blanket. Fine. Tell him whatever you like. His bread was adequate.
+== fenna.quiet.end2 prio=-1
+- [calm] He said "good morning" to me. Every day for a week. In a nice voice. What do you say to that?
+- [sad] Tell him, if you want. I've run out of ways to walk up to that door.
+== fenna.quiet.end3 prio=-1
+~ She looks at you for one full turn of the sails.
+- [cross] Yes. I've thought of that one. I've thought of it four thousand times a day.
+- [calm] Go and tell him what I said. The first part. Then don't come up here for a bit.
+
+== fenna.letter prio=38 ? quest.quiet=4, item.parcel
+~ You hand her the bun with the letter round it. She reads the letter. She turns it over and reads the crossings-out.
+- [sad] Nineteen. He crossed out "sorry" nineteen times.
+- [wide] It's still warm.
+* Do you want me to take something back? | kind | @quest.quiet=101,item.parcel-1,trust.fenna+2,affection.fenna+1,trust.bastian+1,mem:letter:bastian+fenna | ->fenna.letter2
+* You could take it yourself. | honest | @quest.quiet=101,item.parcel-1,respect.fenna+2,mem:letter:bastian+fenna | ->fenna.letter3
+== fenna.letter2 prio=-1
+~ She writes one word at the bottom, underlines it, and rubs out the underline.
+- [calm] There. Tell him it's not a promise. It's a weather forecast.
+== fenna.letter3 prio=-1
+- [calm] Down the hill. To the door. With my legs.
+- [frown] ...Thursday. I'll need until Thursday.
+
+== fenna.fish.offer prio=30 ? offer.fish, seen.fenna.first
+- [calm] See the tin fish on the poles? Three of them. Linnet put them up. They're supposed to point where the wind goes.
+- [frown] They don't point the same way. Three fish, three opinions. There's a floating rock past the mill. She used to get up there somehow. You can see the whole east from it.
+* I'll work it out. | kind | @quest.fish=1,affection.fenna+1 | ->fenna.fish.go
+* Why haven't you gone up? | curious | @respect.fenna+1 | ->fenna.fish.why
+* That's a job for a bird. | playful | @offer.fish=0 | ->fenna.fish.no
+== fenna.fish.why prio=-1
+- [sad] Because then I'd know how far it's come.
+* Then I'll look, and I'll tell you only what you ask. | kind | @quest.fish=1,comfort.fenna+2,trust.fenna+1 | ->fenna.fish.go
+* You should look yourself, some day. | honest | @quest.fish=1,respect.fenna+1 | ->fenna.fish.go
+== fenna.fish.go prio=-1
+- [calm] The fish turn if you push them. If the ground starts breathing, jump and open your coat. That's what she said. She said a lot of things like that.
+== fenna.fish.no prio=-1
+- [calm] The birds don't report back. I've asked.
+== fenna.fish.end prio=36 ? quest.fish=3
+- [wide] You were up there. I saw your light. Well?
+* The Sore is a little smaller than I feared, but it's close to the bridge. | honest | ?!heart.lit | @quest.fish=100,trust.fenna+2,respect.fenna+1,mem:told_east:fenna | ->fenna.fish.true
+* There's green in the middle of it. | honest | ?heart.lit | @quest.fish=100,trust.fenna+2,affection.fenna+1,mem:told_east:fenna | ->fenna.fish.green
+* It's fine. Don't worry about it. | kind | @quest.fish=101,trust.fenna-2,mem:lied_east:fenna | ->fenna.fish.lie
+* What do you want to know? | curious | @quest.fish=100,comfort.fenna+3,trust.fenna+1,mem:told_east:fenna | ->fenna.fish.ask
+== fenna.fish.true prio=-1
+- [calm] Close. Right. Close is a number. I can work with a number.
+- [glad] Thank you for not wrapping it.
+== fenna.fish.green prio=-1
+~ She sits down on the mill step, quite suddenly.
+- [glad] Say it again.
+== fenna.fish.lie prio=-1
+- [frown] Fine is not a direction.
+- [calm] You meant it nicely. Don't do it again.
+== fenna.fish.ask prio=-1
+- [sad] Can you see the lamp from up there?
+~ You tell her: yes. Small, but you can see it.
+- [calm] Then she could've seen the mill. All right. That's all I want to know today.
+
+== fenna.truth prio=34 once ? frag.2, seen.fenna.first
+- [frown] What? You've got a look.
+* You and Linnet had an agreement. If it went dark, listen for the bell. | honest | @comfort.fenna+1,trust.fenna+1 | ->fenna.truth2
+* Nothing. Go on counting. | kind | ->fenna.truth3
+== fenna.truth2 prio=-1
+- [wide] Where did you... the table rock. We sat up there. We had a cheese.
+- [sad] "If it goes dark, I'll listen for the bell and run toward it." That's what she said. So she'd have been listening. The whole time. She'd have been so ANNOYED.
+~ It is almost a laugh. It gets most of the way there.
+== fenna.truth3 prio=-1
+- [calm] You're bad at nothing. Work on it.
+
+== fenna.orlatruth prio=34 once ? told.orla.all, !heart.lit
+- [wide] Orla came up here. Up the hill. With her knees.
+- [sad] She said "I rang it. It was wrapped." That's all she said. And I said "I ran." And then we stood about like two posts.
+@ trust.fenna+1
+- [calm] It was good, though. I'd stand about with her again.
+
+== fenna.errand.from prio=27 ? offer.errand, errand.from.fenna, seen.fenna.first
+- [calm] Take {item} to {to}. If they ask, I found it.
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.fenna+1 | ->fenna.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.fenna+1 | ->fenna.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->fenna.errand.no
+== fenna.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== fenna.errand.go prio=-1
+- [smile] Forty seconds if you run. No hurry. Forty-one is fine.
+== fenna.errand.no prio=-1
+- [calm] Another day, then.
+== fenna.errand.to prio=37 ? quest.errand=1, errand.to.fenna
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.fenna+1,mem:errand_plain:fenna | ->fenna.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.fenna+2,trust.fenna+1,mem:errand_why:fenna | ->fenna.errand.told
+== fenna.errand.plain prio=-1
+- [curious] What's it for? ...No, all right. Things can just be things.
+== fenna.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== fenna.hub prio=0
+- [calm] It's you. Good. Report.
+-> fenna.more
+== fenna.more prio=-1
+- [calm] Go on.
+* What are you counting? | curious | ?!seen.fenna.count | ->fenna.count
+* What is the Sore? | curious | ->fenna.whatsore
+* Who told you to keep watch? | curious | ?seen.fenna.count | ->fenna.who
+* What do you make of Orla? | curious | ?met.orla, !seen.fenna.orla | ->fenna.orla
+* You look tired. | kind | ->fenna.tired
+* Nothing to report. | playful | ->fenna.bye
+== fenna.count prio=-1
+- [calm] Sails. If they turn more than nine thousand times in a day, the wind's changed. If the wind changes, the Sore moves.
+- It's not science. It's just something to be good at.
+== fenna.whatsore prio=-1
+- [calm] A place that forgot what it was. The grass there isn't dead. It just stopped being grass.
+- [frown] People call it hungry. I don't think so. I've watched it for a year. I think it's waiting. I don't know what for, and I don't like it.
+== fenna.who prio=-1
+- [sad] Nobody. That's how you know it needs doing.
+* Somebody should bring you a chair, at least. | kind | @comfort.fenna+1,affection.fenna+1 | ->fenna.chair
+* You could stop. | blunt | @respect.fenna+1 | ->fenna.stop
+== fenna.chair prio=-1
+- [calm] If I sit down I'll sleep.
+- [shy] A stool, maybe. A bad one.
+== fenna.stop prio=-1
+- [calm] I could. Then it'd be the second time.
+== fenna.orla prio=-1
+- [frown] She's the bell. There was no bell. That's not an opinion, it's a list.
+== fenna.tired prio=-1
+- [calm] I'm not tired. I'm horizontal later.
+== fenna.bye prio=-1
+- [calm] Nothing is my favourite report.
+
+== fenna.hurt prio=12 ? resentment.fenna>=4
+- [frown] I'm counting.
+* What I said to you was cruel. I'm sorry. | sorry | ?knows.fenna.blamed_fenna, !said.sorry.fenna | @said.sorry.fenna=1,resentment.fenna-2 | ->fenna.hurt2
+* I should have come when I said I would. | sorry | ?broke.fenna_back, !said.sorry2.fenna | @said.sorry2.fenna=1,resentment.fenna-1 | ->fenna.hurt3
+* I'll leave you to it. | kind
+== fenna.hurt2 prio=-1
+- [calm] It wasn't cruel. It was just mine. I'd got used to being the only one who said it.
+- Bring me something from the other side of the bridge some day. A leaf. Then we'll see.
+== fenna.hurt3 prio=-1
+- [calm] I waited on that bridge. I'm good at it. That doesn't mean I like it.

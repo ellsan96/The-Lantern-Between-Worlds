@@ -1,0 +1,263 @@
+# Bastian bakes. Jokes first, then the real sentence, then another joke to cover it.
+person bastian | Bastian | 0 | 0.95 | Bakes for the whole village and jokes for most of it.
+fact seen.bastian.linnet | His sister Linnet kept the Heart Lamp in the east.
+fact frag.3 | He saw the lamps fail that night and thought somebody else had gone to tell Orla.
+fact done.quiet=1, quest.quiet=100 | He and Fenna eat together again.
+bond fenna -2 orla 1 pip 2 tilly 2 dov 2 moss 2
+day 0 in_bakery sleep
+day 5 bakery work
+day 12 hearth stand
+day 13.5 bakery work
+day 18 hearth sit
+day 21.5 in_bakery sleep
+day 0 sanctuary stand ? vigil
+day 0 in_bakery sleep ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, saved.bastian
+day 0 hearth stand ? fallen, !restored, quest.way=8
+bark | Fresh! Well. Fresh-ish! Honest!
+bark | This one came out shaped like a boot. Boots cost extra.
+bark | Nobody is ever sad at a bun. They are sad near a bun.
+bark evening | Sit, sit. The fire is free. It is the only thing I do not charge for.
+bark weather.rain | Good weather for soup. Bad weather for eyebrows.
+bark !done.quiet, met.fenna | Is that... no. Thought it was somebody else.
+bark done.quiet | Two buns set aside. One of them is even for her.
+
+== bastian.first prio=60 once
+- [laugh] Aha! A customer! Or a very short thief! Either way, you will need a bun.
+~ He puts one in your hands. It is warm, and slightly shaped like a hat.
+- [smile] Bastian. I bake. People will tell you my jokes are stale and they are wrong, they are day-old at most.
+* It's delicious. Thank you. | kind | @affection.bastian+2 | ->bastian.first.a
+* Is it supposed to look like a hat? | playful | @affection.bastian+1,comfort.bastian+1 | ->bastian.first.b
+* I can't pay for this. | honest | @respect.bastian+1,trust.bastian+1 | ->bastian.first.c
+== bastian.first.a prio=-1
+- [glad] A person of taste. Tell everybody. Tell them slowly.
+-> bastian.first.end
+== bastian.first.b prio=-1
+- [laugh] It is supposed to look like a swan! I will take hat. Hat is an improvement.
+-> bastian.first.end
+== bastian.first.c prio=-1
+- [smile] Good, because I have never worked out what they cost.
+-> bastian.first.end
+== bastian.first.end prio=-1
+~ He looks past you then, at the road from the east, the way you would check on a pot. Then he is smiling again.
+- [calm] You came down from the hill, not up from the bridge. Of course you did. Never mind.
+
+== bastian.quiet.offer prio=30 ? offer.quiet, seen.bastian.first
+- [calm] Listen. You talk to people. I have seen you do it, with your whole face.
+- There is a woman at the mill. Fenna. She used to come down for bread every morning, complain about it, and eat all of it.
+- [sad] She has not been to my door since the lamp. And I have not been to hers. It is only a hill. I have legs.
+* What happened between you? | curious | @trust.bastian+1 | ->bastian.quiet.what
+* Would you like me to talk to her? | kind | @quest.quiet=1,trust.bastian+1,mem:asked_quiet:bastian | ->bastian.quiet.go
+* Maybe you should use the legs. | blunt | @respect.bastian+1,comfort.bastian-1 | ->bastian.quiet.legs
+* I'd rather stay out of it. | honest | @offer.quiet=0 | ->bastian.quiet.no
+== bastian.quiet.what prio=-1
+- [sad] My sister kept the Heart Lamp. Linnet. Fenna was out there with her that night. Fenna came back.
+~ He dusts flour off a table that has no flour on it.
+- [calm] That is not a thing you can be angry about. So I am not angry about it. Very loudly.
+* I'll go and hear her side. | kind | @quest.quiet=1,comfort.bastian+1,mem:asked_quiet:bastian | ->bastian.quiet.go
+* It sounds like you are angry. | honest | @quest.quiet=1,respect.bastian+1,mem:asked_quiet:bastian | ->bastian.quiet.angry
+* This is between you two. | blunt | @offer.quiet=0 | ->bastian.quiet.no
+== bastian.quiet.angry prio=-1
+- [wide] I am a baker. We do not get angry. We knead.
+- [calm] ...I have been kneading a great deal.
+== bastian.quiet.legs prio=-1
+- [laugh] Ha! Yes. They are excellent legs. They get as far as the well, and then they remember something in the oven.
+* All right. I'll go first. | kind | @quest.quiet=1,comfort.bastian+1,mem:asked_quiet:bastian | ->bastian.quiet.go
+* Then I'll leave you to train them. | playful | @offer.quiet=0 | ->bastian.quiet.no
+== bastian.quiet.go prio=-1
+- [glad] Do not say I sent you. Say you were passing. Nobody has ever passed a windmill by accident, but she will be polite about it. No she will not.
+== bastian.quiet.no prio=-1
+- [smile] Wise. Take another bun. For the wisdom.
+
+== bastian.quiet.back prio=36 ? quest.quiet=2
+- [calm] You were passing the mill, then.
+* She ran because Linnet told her to run. | honest | ?quiet.why | @mem:fenna_side:bastian,trust.bastian+1 | ->bastian.quiet.hears
+* She thinks you blame her. | honest | @respect.bastian+1 | ->bastian.quiet.blame
+* She misses your bread. | playful | @affection.bastian+1 | ->bastian.quiet.bread
+* I saw a memory of you that night, with the tray. | kind | ?frag.3 | @comfort.bastian+2,seen.bastian.tray=1 | ->bastian.quiet.tray
+== bastian.quiet.hears prio=-1
+- [sad] She told her to.
+~ He sits down on a sack. Flour goes up around him like weather.
+- [sad] Of course she did. Linnet could not order soup without giving somebody an instruction.
+-> bastian.quiet.plan
+== bastian.quiet.blame prio=-1
+- [sad] I do. I do not. I do on Mondays.
+-> bastian.quiet.plan
+== bastian.quiet.bread prio=-1
+- [laugh] She said that? She said "misses"?
+* No. She said it was "adequate". | honest | @trust.bastian+1,affection.bastian+1 | ->bastian.quiet.plan
+* She said it with her face. | playful | ->bastian.quiet.plan
+== bastian.quiet.tray prio=-1
+- [afraid] Ah.
+- [sad] Then you know. I stood in that doorway with a tray of buns and watched the lamps go down one after another, and I thought: somebody will have gone to tell Orla.
+- Everybody thought somebody had gone to tell Orla.
+- [calm] I have been cross with Fenna for running because at least she moved.
+* Tell her that. Exactly like that. | honest | @quiet.true=1,respect.bastian+2,trust.bastian+1 | ->bastian.quiet.plan
+* You were frightened. It's allowed. | kind | @quiet.true=1,comfort.bastian+2 | ->bastian.quiet.plan
+== bastian.quiet.plan prio=-1
+- [calm] So. What do people do? I have forgotten. Is there a form?
+* A picnic. By the fire, in the evening. I'll bring a basket. | kind | @quest.quiet=3 | ->bastian.quiet.picnic
+* Write down what you just said. I'll carry it. | honest | @quest.quiet=4,item.parcel+1 | ->bastian.quiet.letter
+* Maybe nothing yet. You don't have to fix it this week. | kind | @quest.quiet=102,comfort.bastian+2,comfort.fenna+1,mem:left_apart:bastian | ->bastian.quiet.wait
+== bastian.quiet.picnic prio=-1
+- [glad] A picnic! In front of everybody! So that neither of us can shout! You are cruel. I like it.
+- [calm] Berries from the orchard, and a bit of felt for a cloth. There is a bench by the fire for making things. Come and find me in the evening.
+== bastian.quiet.letter prio=-1
+~ He writes for a long time, crosses most of it out, and folds what is left around a bun so that it will arrive warm.
+- [shy] It is mostly crossings-out. She will like those. She will count them.
+== bastian.quiet.wait prio=-1
+- [wide] ...That is allowed?
+- [calm] Nobody has said that. They all bring me ladders. You brought me a chair.
+
+== bastian.picnic prio=38 ? quest.quiet=3, item.basket, evening
+~ You set the basket down by the fire. Bastian takes the cloth out, folds it, unfolds it, and folds it again.
+- [afraid] She is not coming. It is fine. More for the ducks.
+@ go:fenna:hearth
+fenna: The ducks get fat enough.
+~ Fenna is standing at the edge of the firelight with her arms crossed, as if the light might bill her for it.
+* Bastian, tell her about the tray. | honest | ?quiet.true | @picnic.how=3 | ->bastian.picnic.true
+* Sit down, both of you. Eat first. Talk after. | kind | @picnic.how=1 | ->bastian.picnic.eat
+* (Say nothing. Pass Fenna a bun.) | kind | @picnic.how=2 | ->bastian.picnic.bun
+== bastian.picnic.true prio=-1
+- [sad] I saw the lamps go. I stood there. I had a tray. I thought somebody else would... Fenna, I did not even put down the tray.
+fenna: I know. I ran past your door. You had a bun in your hand.
+- [wide] You never said.
+fenna: You never asked. You said "good morning". Every day for a week. I could not stand it.
+~ Neither of them says anything. The fire does it for them.
+fenna: She told me to run and I ran. I was fast. I was so fast, Bastian. And I got here and there was no bell and I did not know what the running was for.
+-> bastian.picnic.end
+== bastian.picnic.eat prio=-1
+~ They sit. They eat. For a while the only conversation is chewing.
+fenna: It is dry.
+- [frown] It is a biscuit!
+fenna: It is a dry biscuit.
+- [laugh] You came all the way down that hill to...
+~ And then he is laughing, and has to put his hand over his eyes, and it goes on for slightly longer than laughing does.
+-> bastian.picnic.end
+== bastian.picnic.bun prio=-1
+~ Fenna looks at the bun for some time. She breaks it. She gives Bastian the larger half, checks, and swaps them.
+fenna: Linnet did that.
+- [sad] She did. Every time. And then complained.
+-> bastian.picnic.end
+== bastian.picnic.end prio=-1
+@ quest.quiet=100,item.basket-1,free:fenna,affection.bastian+3,trust.bastian+2,trust.fenna+2,affection.fenna+2,comfort.fenna+1,mem:picnic:bastian+fenna+orla+tilly+dov+moss+pip,village.strain=0
+~ Later, when the fire is low, you notice they are sitting on the same side of it.
+- [peace] Stay as long as you like. Nobody is going anywhere. Isn't that something.
+
+== bastian.after.letter prio=34 once ? quest.quiet=101
+- [glad] She sent it back. With corrections.
+- [smile] And at the bottom it says "Thursday". That is all. Thursday. I have bought a new apron.
+@ affection.bastian+2,trust.bastian+1
+
+== bastian.sit.keep prio=33 ? open.bastian_sit, evening
+~ Bastian moves along the log before you have asked.
+- [smile] You came. I had a bet with myself. I owe myself a bun.
+* (Sit with him and watch the fire.) | kind | @keep:bastian_sit,comfort.bastian+2,affection.bastian+1 | ->bastian.sit2
+* I can't stay tonight. | honest | ->bastian.sit.no
+== bastian.sit.no prio=-1
+- [smile] The log is patient. It was a tree. They are known for it.
+== bastian.sit2 prio=-1
+@ seen.bastian.linnet=1
+- [calm] Linnet used to sit there. No, there. You would have to be on her knee.
+- [sad] People say "I am sorry about your sister" and I say thank you, and then we both stand there holding it like a hot tray.
+* What was she like on an ordinary day? | curious | @trust.bastian+2 | ->bastian.sit3
+* (Lean against his shoulder.) | kind | @comfort.bastian+2 | ->bastian.sit3
+== bastian.sit3 prio=-1
+- [smile] Late. Always late. She said clocks were a rumour. And she would come in at any hour and say "is there anything burnt?" because she liked the burnt ones.
+- [calm] I still burn one. Every batch. I tell people it is the oven.
+
+== bastian.truth prio=34 once ? frag.5, seen.bastian.first
+~ Bastian takes one look at you and stops smiling. Without it his face is younger.
+- [afraid] You have found something of hers. Is it bad? Say it quickly. No, say it slowly.
+* She didn't run. She carried the last of the light to the Sanctuary. | honest | @trust.bastian+2,respect.bastian+1,mem:linnet_carried:bastian,told.bastian.linnet=1 | ->bastian.truth2
+* She waited for the bell for as long as she could. | honest | @trust.bastian+1,comfort.bastian-1,mem:linnet_carried:bastian,told.bastian.linnet=1 | ->bastian.truth2
+* I don't know how to say it yet. | kind | @comfort.bastian+1 | ->bastian.truth.wait
+== bastian.truth.wait prio=-1
+- [calm] Then do not. Tell me when it has edges you can hold.
+== bastian.truth2 prio=-1
+- [wide] To the Sanctuary. She was carrying it.
+~ He laughs, once, not because anything is funny.
+- [sad] A year I have been thinking she was waiting for somebody to come. And she was at work.
+- [calm] If there is... no. I will not say it out loud. If I say it, it will hear me and run away.
+
+== bastian.act3 prio=22 once ? heart.lit
+- [wide] You lit it. You lit HER lamp.
+- [sad] I saw it from the door. I had a tray. I put the tray DOWN this time, friend. I put it down and I ran right up to the bridge.
+@ affection.bastian+3,trust.bastian+1
+- [glad] I got as far as the middle. That is further than the well.
+
+== bastian.errand.from prio=27 ? offer.errand, errand.from.bastian, seen.bastian.first
+- [calm] Delivery! I have {item} here, for {to}, and I have dough on both my hands and one of my elbows.
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.bastian+1 | ->bastian.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.bastian+1 | ->bastian.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->bastian.errand.no
+== bastian.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== bastian.errand.go prio=-1
+- [smile] Run like the wind! Or like a baker! Whichever is less effort!
+== bastian.errand.no prio=-1
+- [calm] Another day, then.
+== bastian.errand.to prio=37 ? quest.errand=1, errand.to.bastian
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.bastian+1,mem:errand_plain:bastian | ->bastian.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.bastian+2,trust.bastian+1,mem:errand_why:bastian | ->bastian.errand.told
+== bastian.errand.plain prio=-1
+- [curious] From {from}? For me? I have not even baked anything for them this morning. Now I shall have to.
+== bastian.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== bastian.hub prio=0
+- [smile] There you are. I was about to eat your bun.
+-> bastian.more
+== bastian.more prio=-1
+- [calm] What can I do for you?
+* You keep looking at the east road. | curious | ?!seen.bastian.linnet | ->bastian.linnet
+* What happened the night the lamp went out? | curious | ?seen.bastian.linnet, !seen.bastian.night | ->bastian.night
+* Would you like some company one evening? | kind | ?!promised.bastian_sit | @promise:bastian_sit,affection.bastian+1 | ->bastian.sit
+* Tell me a joke. | playful | ->bastian.joke
+* What's Pip's scarf made of? | curious | ?quest.bell>=1, quest.bell<3, bell.clue | ->bastian.scarf
+* How are things with Fenna? | curious | ?done.quiet | ->bastian.fennanow
+* Just passing. | kind | ->bastian.bye
+== bastian.linnet prio=-1
+@ trust.bastian+1
+- [smile] Do I? It is a good road. Nice stones.
+~ You wait. He straightens a row of buns that were already straight.
+- [sad] My sister kept the lamp at the end of it. Linnet. She would be back by now, if she were coming back by the road.
+* I'm sorry. | kind | @comfort.bastian+1 | ->bastian.linnet2
+* Did anyone go and look? | blunt | @respect.bastian+1,comfort.bastian-1 | ->bastian.linnet3
+== bastian.linnet2 prio=-1
+- [smile] Thank you. Hold this. No, just the bun. You looked as though you needed to be holding something.
+== bastian.linnet3 prio=-1
+- [sad] To the edge. You cannot get further. It gets hold of your shoes.
+- [calm] I went twice. I tell people I went once.
+== bastian.night prio=-1
+- [calm] Ah. Well. I was baking. There was a tray. And Orla rang the bell too late, and that is what people say, so that is what I say.
+* You say it like you're reading it off a sign. | honest | @respect.bastian+1,comfort.bastian-1 | ->bastian.night2
+* That must have been awful. | kind | @comfort.bastian+1 | ->bastian.night3
+== bastian.night2 prio=-1
+- [wide] Do I?
+- [calm] It is a well-made sign. I have had a year to paint it.
+== bastian.night3 prio=-1
+- [smile] The buns were a disaster, yes.
+== bastian.sit prio=-1
+- [glad] Would I! The fire, when the lamps are lit. I will save you the good end of the log. In the next two days, mind, before I get shy.
+== bastian.joke prio=-1
+- [laugh] What did the dough say to the baker?
+- [smile] Nothing. It is dough. You people and your talking dough.
+== bastian.scarf prio=-1
+- [smile] Pink wool, from Dov's spring lop. The only pink one there ever was. Why do you ask?
+- [calm] ...Ah. You have a face like a person holding a thing they have not decided to hand over. Be kind about it, whatever it is. That one counts how often people are kind.
+== bastian.fennanow prio=-1
+- [glad] Terrible! She says my crust is "structural". I have never been so happy.
+== bastian.bye prio=-1
+- [smile] Pass more slowly next time!
+
+== bastian.hurt prio=12 ? resentment.bastian>=4
+- [calm] Oh. Hello. It is all quite sold out, I am afraid.
+~ There are at least thirty buns behind him.
+* I forgot about you, and I'm sorry. | sorry | ?!said.sorry.bastian | @said.sorry.bastian=1,resentment.bastian-1 | ->bastian.hurt2
+* I'll go. | kind
+== bastian.hurt2 prio=-1
+- [calm] No, no. People forget. I am very forgettable. I make a joke of it, usually. I will have one ready by tomorrow.

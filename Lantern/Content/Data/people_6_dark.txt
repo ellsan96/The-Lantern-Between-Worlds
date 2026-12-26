@@ -1,0 +1,204 @@
+# What people say before the dark, in it, and after it. And Linnet, who slept through most of it.
+person linnet | Linnet | 0 | 1.06 | Fenna's oldest friend. Short, floury, not easily impressed. Carried the last ember north with her bare hands.
+fact restored | Slept for a year and a bit. Says the pillow was lumpy.
+fact seen.linnet.fenna | Made Fenna promise to run, that night. Has said sorry for it. Twice.
+bond orla 2 bastian 2 pip 1 tilly 2 dov 1 moss 2 fenna 3
+day 0 in_h1 sleep ? restored
+day 7 bakery work ? restored
+day 11 mill stand ? restored
+day 14 overlook stand ? restored
+day 18 hearth sit ? restored
+day 22 in_h1 sleep ? restored
+bark | It's very green. Was it always this green?
+bark | I leave for five minutes.
+bark night | I'm not tired. I've done sleeping.
+
+== linnet.first prio=60 once
+~ She is shorter than you had imagined. She looks at your lantern for quite a long time.
+- [curious] That's my handle. I mended that handle. Twice. Red thread.
+* I found it in the grass, on the hill in the south. | honest | @trust.linnet+2 | ->linnet.first2
+* Do you want it back? | kind | @affection.linnet+2,respect.linnet+1 | ->linnet.first3
+* You did a terrible job. | playful | @affection.linnet+3 | ->linnet.first4
+== linnet.first2 prio=-1
+- [calm] I threw it. As far as I could. I thought, somebody will be along.
+- [smile] And you were. You took your time, mind.
+-> linnet.first5
+== linnet.first3 prio=-1
+- [wide] No. No. Look at it, it leans toward you. You can't argue with that.
+-> linnet.first5
+== linnet.first4 prio=-1
+- [laugh] It was dark! I was running! You mend a handle in a bog and we'll compare.
+-> linnet.first5
+== linnet.first5 prio=-1
+- [sad] They've all been telling me what they did that night. One after the other. As if I was the priest.
+- [calm] I told Fenna to run. She'd have stayed, and then there'd have been two of us, and nobody to say where I'd gone. Only she never said, did she. She thought it was hers to carry.
+* What did you tell her? | curious | @seen.linnet.fenna=1 | ->linnet.first6
+* She counted every day. | kind | @seen.linnet.fenna=1,affection.linnet+1 | ->linnet.first6
+== linnet.first6 prio=-1
+- [glad] I told her she was a clot. Then I couldn't talk for a bit. Then she said how many seconds that was.
+- [smile] Come by the bakery. I've got a year of opinions about his buns.
+== linnet.hub prio=0
+- [calm] Go on, then. Sit. I've had enough of lying down.
+* What was it like, asleep in the light? | curious | ->linnet.asleep
+* Are you angry with anybody? | honest | ->linnet.angry
+* Just saying hello. | kind | @affection.linnet+1 | ->linnet.hello
+== linnet.asleep prio=-1
+- [peace] Warm. Like when you're small and you fall asleep in one room and wake up in another, and somebody must have carried you.
+== linnet.angry prio=-1
+- [frown] I tried. I had a whole list. Then I went round with it and everybody was already carrying their bit. There was nothing left for me to hand out.
+== linnet.hello prio=-1
+- [smile] Hello. See, that's all it takes. A year I listened for that.
+
+# ---- before the dark
+== orla.prep prio=48 once ? quest.dark=1
+- [calm] If it comes, it will come up the hill, to the round roof. I have been thinking about bowls.
+- [frown] Bronze holds a flame better than clay. I have enough left for one good one. It is the mould for Wen's bell.
+* Keep the mould. We'll manage with clay. | kind | @affection.orla+2 | ->orla.prep2
+* Would Wen mind? | curious | @trust.orla+1,prep.orla=1,ready+1 | ->orla.prep3
+* We need the bronze. | blunt | @respect.orla+1,prep.orla=1,ready+1 | ->orla.prep3
+== orla.prep2 prio=-1
+- [smile] You are a poor liar and a good guest. No. He would have melted it before you finished the sentence.
+@ prep.orla=1,ready+1
+-> orla.prep3
+== orla.prep3 prio=-1
+- [calm] Then it will be the bowl by the north petal. I shall stand by it myself.
+== bastian.prep prio=48 once ? quest.dark=1
+- [afraid] Everybody has gone very quiet. Last time everybody went very quiet as well, and I stood in my door with a tray.
+* What do you want to do this time? | curious | @trust.bastian+2,prep.bastian=1,ready+1 | ->bastian.prep2
+* You could go and knock on doors. | kind | @respect.bastian+1,prep.bastian=1,ready+1 | ->bastian.prep2
+* You could stand in your door again. | blunt | @resentment.bastian+1 | ->bastian.prep3
+== bastian.prep2 prio=-1
+- [wide] Go round. Ask. Every house. "Has somebody gone?" And if they say, oh, surely somebody has...
+- [cross] ...then I say NO. It is US. Put your coat on.
+- [shy] I will bring rolls.
+== bastian.prep3 prio=-1
+- [sad] That was hard. It was also... no. No, it was just hard.
+- [frown] I will come anyway. I will come so much that you will be embarrassed.
+@ prep.bastian=1,ready+1
+== fenna.prep prio=48 once ? quest.dark=1
+- [frown] From the Sore to the Sanctuary, at the speed it is moving. I have done it four times. I do not like the number.
+* Then we'll be there before it. | honest | @respect.fenna+1,prep.fenna=1,ready+1 | ->fenna.prep2
+* Will you run? | blunt | ->fenna.prep3
+* What do you need? | kind | @trust.fenna+1,prep.fenna=1,ready+1 | ->fenna.prep2
+== fenna.prep2 prio=-1
+- [calm] A rope from the bridge to the gate, so nobody gets lost in it. I will tie it. I tie good knots.
+- [shy] I will be at the other end of it. The near end. Not the far one.
+== fenna.prep3 prio=-1
+- [sad] She told me to, that night. She said, one of us has to be somewhere else. I have been somewhere else ever since.
+- [calm] No. I am done being somewhere else.
+@ trust.fenna+2,prep.fenna=1,ready+1
+-> fenna.prep2
+== moss.prep prio=48 once ? quest.dark=1
+- [calm] When a hard frost is coming, you do not shout at it. You put straw down.
+* What's our straw? | playful | @affection.moss+2,prep.moss=1,ready+1 | ->moss.prep2
+* Will straw be enough? | honest | @trust.moss+2,prep.moss=1,ready+1 | ->moss.prep3
+== moss.prep2 prio=-1
+- [laugh] People, dear. We are the straw.
+-> moss.prep3
+== moss.prep3 prio=-1
+- [calm] It may not be enough. I have had gardens go black overnight, with the straw on. But I will tell you what I have never had. I have never had one that did not come back from the root.
+== pip.prep prio=46 once ? quest.dark>=1, quest.dark<100
+- [afraid] If it gets all the way dark, how will I know which one is you?
+* I'll call. Slowly. Like this. | kind | @trust.pip+2 | ->pip.prep2
+* I'll be the one falling over things. | playful | @affection.pip+2 | ->pip.prep2
+== pip.prep2 prio=-1
+- [smile] And I'll count. Out loud. So you can find me by the numbers.
+== tilly.prep prio=46 once ? quest.dark>=1, quest.dark<100
+- [frown] I've made a list of who has a lamp, who has a coat, and who will say they are fine when they are not.
+- [calm] You are on the third one.
+== dov.prep prio=46 once ? quest.dark>=1, quest.dark<100
+- [calm] Lops lie down in a ring when it storms. Little ones inside.
+- [curious] Could do that. With people.
+
+# ---- the light, before the vigil
+== light.ready prio=50 ? quest.dark=2, !fallen, !vigil
+- [calm] it is at the bottom of the hill. you brought them. look at them all, in their coats.
+- [sad] small lantern. listen. i may go out. if i do, it will not be because you did it wrong.
+* We're ready. Let it come. | honest | @fall | ->light.vigil
+* Give me a little longer. | kind | ->light.wait
+* What happens if you go out? | curious | ->light.out
+== light.out prio=-1
+- [calm] then it is dark. and then somebody lights something. that is all that has ever happened.
+* We're ready. Let it come. | honest | @fall | ->light.vigil
+* Give me a little longer. | kind | ->light.wait
+== light.wait prio=-1
+- [calm] take it. i like this part.
+== light.vigil prio=-1
+~ Five bowls catch, one after another. Down the hill, the lamps along the path begin to go out, in order, the way you would close buttons.
+== light.restored prio=70 once ? restored
+- [wide] there are so many of you in here. somebody is counting. somebody is baking.
+- [glad] she went down the hill this morning. she told me my pillow was lumpy. i have never been so happy.
+- [calm] you were right to come late, small lantern. it is not a thing one person could have carried.
+
+# ---- in the dark
+== fenna.fallen prio=90 once ? fallen, !restored
+- [sad] I carried you. You are heavier than you look. I ran, but I was carrying you, so I think that counts as staying.
+* It counts. | kind | @trust.fenna+3 | ->fenna.fallen2
+* We lost. | honest | @respect.fenna+1 | ->fenna.fallen3
+== fenna.fallen2 prio=-1
+- [calm] The orchard first. It is closest. I heard something ringing there. I will go round by the bridge, and see what is left of it.
+== fenna.fallen3 prio=-1
+- [calm] We lost it for now. I timed how long we held. It is longer than last time. That is a direction.
+-> fenna.fallen2
+== fenna.dark prio=80 ? fallen, !restored
+- [calm] Keep going. I am counting for both of us.
+== moss.fallen prio=90 once ? fallen, !restored
+- [calm] Hush a moment. Put your hand here, on the trunk. No, lower.
+- [peace] There. That is not dead. That is only very cross.
+== moss.dark prio=80 ? fallen, !restored
+- [calm] From the root, dear. It always comes from the root.
+== dov.fallen prio=90 once ? fallen, !restored
+- [calm] All of them are here. I counted twice. They lay down in a ring.
+- [shy] There was room in the middle. So I lay down too.
+== dov.dark prio=80 ? fallen, !restored
+- [calm] Mm. Warm here, if you need warm.
+== orla.fallen prio=90 once ? fallen, !restored
+- [sad] The bowl by the north petal went last. I had my hands around it.
+- [calm] I used to think that if a thing breaks, somebody did it. Some things are just heavy.
+* Like the bell. | honest | @trust.orla+2 | ->orla.fallen2
+* (Sit with her for a moment.) | kind | @affection.orla+2 | ->orla.fallen2
+== orla.fallen2 prio=-1
+- [smile] Go on. I will get a fire started. A small one. I have a hammer and a bad temper, it will be enough.
+== orla.dark prio=80 ? fallen, !restored
+- [calm] It is a very small fire. It is a fire, though.
+== bastian.fallen prio=90 once ? fallen, !restored
+- [sad] I knocked on every door. Every one. And they came. They all came, and it still went out.
+* But they came. | kind | @trust.bastian+3 | ->bastian.fallen2
+* So we do it again. | blunt | @respect.bastian+2 | ->bastian.fallen2
+== bastian.fallen2 prio=-1
+- [calm] ...Yes. Yes, they did. I keep forgetting to count that part.
+== bastian.dark prio=80 ? fallen, !restored
+- [smile] There is a roll with your name on it. Not really. It is too dark to write. But I know which one.
+== tilly.fallen prio=90 once ? fallen, !restored
+- [tired] The list was all wrong. I'd written down who needed looking after. I should have written down everybody.
+== tilly.dark prio=80 ? fallen, !restored
+- [calm] Everyone's here. I keep checking. Everyone's here.
+== pip.fallen prio=90 once ? fallen, !restored
+- [sad] You called. I heard you. I couldn't get the door.
+* I heard you counting. | kind | @trust.pip+3 | ->pip.fallen2
+* I'm sorry it took so long. | honest | @affection.pip+2 | ->pip.fallen2
+== pip.fallen2 prio=-1
+- [smile] Then it worked! It worked both ways!
+== pip.dark prio=80 ? fallen, !restored
+- [calm] Five thousand and six. Five thousand and seven. It's all right. I'm not stopping.
+
+# ---- afterwards
+== orla.restored prio=70 once ? restored
+- [glad] Linnet came to the foundry. She put her ear on the bell and stood there. Then she said it was flat.
+- [laugh] It IS flat. Wen made it flat. Nobody has said so for a year. I could have kissed her.
+== bastian.restored prio=70 once ? restored
+- [laugh] She says my buns are dry. She has been awake for half a day and she says my buns are DRY.
+- [glad] I am so happy I burned two trays.
+== fenna.restored prio=70 once ? restored
+- [shy] I had a speech. I have been working on it for four hundred and eleven days.
+- [smile] She said "you clot" before I got to the first full stop. It was better than the speech.
+== pip.restored prio=70 once ? restored
+- [glad] I put a number in the light! And it's still in there! If you go right up close you can hear it going up!
+== moss.restored prio=70 once ? restored
+- [peace] Have you seen the road? Flowers, all the way north, exactly where you walked. Even where you went round the puddle.
+- [smile] I did not plant those. I want that known. I only told everybody that I did.
+== tilly.restored prio=70 once ? restored
+- [glad] I've started a new list. It's called Things That Can Wait. It's the longest one I've ever made.
+== dov.restored prio=70 once ? restored
+- [glad] New lop, this morning. All legs.
+- [calm] Called it Ember. The others are pretending not to be impressed.

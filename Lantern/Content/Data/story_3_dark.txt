@@ -1,0 +1,105 @@
+# The last chapters: getting ready, the vigil, the fall, the way back, and what grows afterwards.
+quest dark | Before the Dark Comes | world | story | 9
+1@hearth | Something is coming to the Sanctuary. Whoever stands ready will matter. I should talk to Orla and Bastian and Fenna and Moss. Then the light.
+2@sanctuary | We are as ready as we are going to be. The light is waiting under the round roof.
+100 | We held it as long as we could. It was not enough, and it was not nothing.
+quest way | The Long Way Back | world | story | 9
+1@orchard | Everything is dark. In the orchard, something small is still ringing. My light might show it to me.
+2@hearth | The village is sinking. There are four doors in the ground, and somebody behind each of them.
+3@mothhome | Linnet left red thread in the woods, to find her way home by. The roots only move when I am not looking.
+4@stones | By the singing stones, crooked little dolls are guarding drawings. Slow calls. No running.
+5@hearth | There is a tiny fire in the square. Sit down. That is all. Just sit down with them.
+6@bridge_w | The wind took the bridge. Two winches lift it, and they have to turn at the same time.
+7@heart | The Heart Lamp kept one ember back.
+8@sanctuary | Carry it home. Walk, do not run. Wherever somebody is standing, it burns better.
+100 | We put it back together, all of us. It is not the same light. It has our fingerprints on it.
+
+text byworld.dark.100 | The night the light went out
+text byworld.way.100 | The light comes home
+
+memory light_fell | 5 | shared | The light went out, and I was there, and I had tried.
+memory sat_in_dark | 4 | shared | We sat together in the dark and nobody said it would be fine.
+memory light_back | 5 | shared | We carried the light home.
+memory linnet_home | 5 | shared | Linnet came back.
+
+near ready_two anywhere 1 again ? quest.dark=1, ready>=2
+@ quest.dark=2
+near start_dark hearth 40 ? done.gate, act<5
+@ quest.dark=1,weather:fog
+~ The bread is still warm in Bastian's window, and nobody has come to buy it. Everybody is looking east.
+near after_fall anywhere 1 ? cine.fall, fallen
+@ tp:start,quest.way=1,time:17,light:-60,mem:light_fell:orla+pip+bastian+fenna+moss+tilly+dov
+~ You wake on the hill where you woke the first time. Somebody very small has been sitting on your chest to keep you warm.
+~ Tumble hums. Five notes. It has only ever heard them once, and it has them almost right.
+near orchard_dark orchard 26 ? quest.way=1
+~ These were the trees with the good shade. Hold out your light. Call, and listen for what calls back.
+near woods_dark mothhome 42 ? quest.way=3
+~ The roots were not there a moment ago. They are not moving. You are quite sure they are not moving, for as long as you look at them.
+near nursery_dark stones 24 ? quest.way=4
+~ Somebody made these once, out of odd bits, for a child who was afraid of the dark. Then the dark came, and they stayed at their post.
+near bridge_dark bridge_w 16 ? quest.way=6
+~ Two winches, one on each side of the path. Turn one, and it begins to run back. When the wind leans on you, go carefully.
+near after_ending anywhere 1 ? cine.ending, restored
+@ mem:light_back:orla+pip+bastian+fenna+moss+tilly+dov+linnet,mem:linnet_home:orla+pip+bastian+fenna+moss+tilly+dov,note:There is a road north now. It is made of flowers. It goes exactly where we walked.
+near the_end hearth 14 ? restored, met.linnet
+@ save
+~ That is the story, for now. The logs round the fire are all taken, so somebody goes to fetch another.
+
+text way.2 | Four sparks, no bigger than seeds. They climb into your lantern one after another and argue about who sits where. From the village comes a slow, soft sound, like a spoon going into porridge.
+text way.3 | All four doors are open. Nobody says anything clever. Orla has mud to the elbows. "West," Fenna says. "She always marked her way. Red thread."
+text way.4 | The thread leads out of the trees and south, to the stones that sing. At the end of it hangs a small dry mitten, and a drawing with a corner missing.
+text way.5 | Three drawings. In every one a round roof, a ring of people, and a big yellow scribble in the middle that somebody pressed so hard the paper tore. In the square, somebody has got a fire going. It is about the size of an egg.
+text way.6 | Nobody wants to be the first to stand up. So everybody does it together. "The Heart Lamp," Bastian says slowly. "You lit it. It will have kept something back. Lamps do. So do bakers."
+text way.7 | The bridge comes up out of the dark with its ribs dripping, plank by plank, and stops with a bump, a little crooked. It was always a little crooked.
+text way.8 | It weighs nothing at all. It is the size of a hazelnut, and it leans toward you. Far away in the west, one after another, small lights are coming out to stand along the road.
+
+text saved.orla | Orla comes up out of the ground holding a hammer. "I was hitting the door in fives," she says. "I thought somebody might count."
+text saved.bastian | Bastian has a tray against his chest, and on it, six rolls. "I went to look for the others this time," he says. "I got as far as the door."
+text saved.tilly | Tilly climbs out with a list. It has everybody's name on it. She crosses out one, and it is her own.
+text saved.pip | Pip has been sitting in the dark counting. "Four thousand and eleven," Pip says, and holds on to your sleeve, and does not let go for a while.
+
+text quiet.1 | You sit. The fire is so small that everybody has to lean in to be anywhere near it. It makes a very tight circle.
+text quiet.2 | Bastian breaks a roll into eight. The pieces are not the same size. He gives away the big ones. Pip's head goes down onto your shoulder, by degrees, like a boat being tied up.
+text quiet.3 | Nobody says it will be fine. After a while Orla hums, very low, to find out if she still can. After another while, she is not the only one.
+
+text ember.orla | Orla does not say anything. She puts her two scarred hands round yours, and the flame stands up straight.
+text ember.pip | "I'm not scared," Pip tells the ember, so that it will not be either.
+text ember.bastian | Bastian cups his hands round it the way he does with dough. "There now," he says. "There now. Slowly."
+text ember.fenna | Fenna walks backwards in front of you for a bit, keeping the wind off. "Ninety steps to the next one," she says. "I checked."
+text ember.moss | Moss breathes on it, once, like you do on a seedling. "It is only small," Moss says. "It is not weak."
+text ember.tilly | Tilly holds up a lamp with no light in it, very high, so you can see where the road is by the shape of her arm.
+text ember.dov | Dov has brought all the lops. They stand along the path like a warm wall. "They wanted to," Dov says.
+
+text vigil.0 | Five bowls, and a flame in each. The dark comes up the hill without any hurry. Keep them burning. Hold your light close, or call to them. The great light in the middle will fill you up again.
+text vigil.1 | It leans on the roof. The petals creak. It is not angry. It is only very, very large.
+text vigil.2 | "Again," Orla shouts, "this side!" Somebody is singing, badly, on purpose, so that everyone can hear where they are.
+text vigil.3 | The floor goes cold. In the warm room underneath, somebody calls out in her sleep. Hold on. Hold on. Hold on.
+
+text gave.orla | Orla gives it six notes on a bell the size of a thimble.
+text gave.pip | Pip gives it a number. Pip says it is the biggest one, and nobody checks.
+text gave.bastian | Bastian gives it the smell of the first tray in the morning.
+text gave.fenna | Fenna gives it a year of evenings on the overlook. She says she does not need them any more.
+text gave.moss | Moss gives it a seed, and will not say what of.
+text gave.tilly | Tilly gives it her list. Every name is on it. None is crossed out.
+text gave.dov | Dov gives it a lop's name. It is an honour. He explains this.
+text gave.all | It is not the light it was. It is lumpy, and you can see the thumbprints. It is a good deal bigger.
+
+text stones.read | Small stones, one on top of another. Everybody has brought one. Scratched in the lowest: HERE THE LIGHT WENT OUT. And under that, in a different hand: AND HERE WE CAME BACK WITH IT.
+text stones.kept | On one of the stones is a drawing of five bowls, and most of them are burning. People tell that part first.
+text stones.lost | On one of the stones is a drawing of five bowls, all dark, and a very small figure still holding up its lantern. People tell that part first.
+text stones.fenna | One stone is perfectly round. It says ONE, in Fenna's square letters. Only the two of you know why.
+
+cine fall
+shot 9 112 26 | 0 132 21 | 7 | One bowl. Then another. Nobody let go. There was just more dark than there were hands.
+shot 0 84 30 | 0 132 24 | 7 | The great light folded itself up, very small, around the one warm room it had left. And it shut its eyes.
+shot -30 -40 26 | 0 0 3 | 8 | It went over the hills like a sleeve over a table. The meadow. The mill. The square with the crooked chimneys.
+shot 14 -128 14 | 0 -117 8 | 6 | But somebody had carried you out. Somebody had put your lantern back in your hand.
+cine ending
+shot 6 120 21 | 0 132 19.5 | 8 | One hand under it. Then two. Then more hands than you can count, all sizes, some of them floury.
+shot 0 84 32 | 0 132 27 | 8 | And the light opened its eyes, and looked at them, and was not alone in there any more.
+shot 46 30 26 | 0 0 3 | 8 | It came back over the hills the way people come home. Not all at once. Stopping at every door.
+shot -20 -18 9 | 6 -6 2 | 7 | In Bellroot the bell rang six, though it was nowhere near six. Nobody minded.
+shot 5 108 21 | 0 126 18.5 | 8 | And under the round roof a door opened, and somebody came out, blinking, with flour still on her sleeve. "Well," she said. "That was annoying."
+
+near vigil_done anywhere 1 ? fallen
+@ sfx:Moan

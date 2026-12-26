@@ -1,0 +1,242 @@
+# Pip is about eight. Counts things when nervous. Whispers, then forgets to whisper.
+person pip | Pip | 3 | 1.28 | Small, quick, pink scarf. Counts things when worried.
+fact seen.pip.clapper | Took the clapper to hear what Wen heard.
+fact done.chime | Makes chimes now. Has opinions about shells.
+fact seen.pip.night | Was sitting under the belfry the night the lamp went out, and heard the bell.
+bond orla 3 tilly 2 bastian 2 dov 2 moss 1 fenna 1
+day 0 in_h0 sleep
+day 7 h0 play
+day 9 riverbank play
+day 12 hearth eat
+day 14 mural play
+day 17 bell stand
+day 19 hearth sit
+day 20.5 in_h0 sleep
+day 0 sanctuary stand ? vigil
+day 0 in_h0 sleep ? fallen, !restored
+day 0 hearth sit ? fallen, !restored, saved.pip
+day 0 lamp11 stand ? fallen, !restored, quest.way=8
+bark | Forty-one, forty-two, that one's a leaf.
+bark | If you step on the cracks nothing happens. I checked.
+bark weather.petals | I caught nine! Ten! That one was a moth!
+bark weather.rain | I'm not wet. I'm just shiny.
+bark done.bell | Six o'clock is my favourite o'clock.
+bark tumble.home | Tumble waved at me. Seeds can wave.
+
+== pip.first prio=60 once
+~ A small person in a very large scarf is looking at you from behind a very thin post.
+- [shy] You can't see me.
+* Who said that? | playful | @affection.pip+2,comfort.pip+1 | ->pip.first.play
+* I can, a bit. Hello. | honest | @trust.pip+1 | ->pip.first.hello
+* (Look at the sky and wait.) | kind | @comfort.pip+2 | ->pip.first.wait
+== pip.first.play prio=-1
+- [laugh] It was the post!
+- [glad] The post is called Pip. The post is eight.
+-> pip.first.end
+== pip.first.hello prio=-1
+- [curious] Most people say "there you are" really loud.
+- [shy] I'm Pip. You talk at the right size.
+-> pip.first.end
+== pip.first.wait prio=-1
+~ A cloud goes by. Then another. Then there is somebody standing next to you, also looking at the sky.
+- [calm] That one's a boot. I'm Pip.
+-> pip.first.end
+== pip.first.end prio=-1
+- [curious] Your light went brighter when I came out. Did you do that, or did it?
+* It did. I think it likes you. | kind | @affection.pip+1
+* I'm not sure. I only just got it. | honest | @trust.pip+1
+
+== pip.bell.ask prio=35 ? quest.bell>=1, quest.bell<3, bell.clue
+~ Pip sees you looking at the scarf, and starts winding the loose end of it round and round one hand.
+- [shy] There's a hundred and six stones in that wall. You can count them. It takes ages.
+* Did you lose some wool by the river? | curious | ->pip.bell.wool
+* Orla's clapper is missing. She thinks you stole it. | blunt | ?told.wool | @comfort.pip-3,resentment.pip+2,trust.pip-1 | ->pip.bell.scared
+* You're not in trouble with me. | kind | @comfort.pip+2 | ->pip.bell.tell
+* Let's count the stones. | playful | @comfort.pip+2,affection.pip+1 | ->pip.bell.count
+== pip.bell.count prio=-1
+~ You count stones. Somewhere past sixty, Pip stops.
+- [sad] I did a thing.
+-> pip.bell.tell
+== pip.bell.wool prio=-1
+- [afraid] No. Yes. How much wool?
+* A small curl. I haven't shown anyone. | kind | ?!told.wool | @trust.pip+2 | ->pip.bell.tell
+* Enough. | blunt | @comfort.pip-1 | ->pip.bell.tell
+* I told Orla about it. I'm sorry. | sorry | ?told.wool | @trust.pip+1,comfort.pip-1 | ->pip.bell.tell
+== pip.bell.scared prio=-1
+~ Pip's whole face folds up. There is no sound for a moment, and then there is.
+- [sad] I didn't steal it! Stealing is when you keep it! I was going to... every day I was going to...
+* I'm sorry. I said that badly. | sorry | @comfort.pip+1,resentment.pip-1 | ->pip.bell.tell
+* Then tell me what you were doing. | curious | ->pip.bell.tell
+== pip.bell.tell prio=-1
+@ quest.bell=3,seen.pip.clapper=1,item.clapper=1,mem:pip_told:pip
+- [shy] Wen used to swing it with his hand. Before it was in the bell. He'd go like this, and it went... and Orla would laugh. She's got a laugh. You wouldn't think so.
+- [sad] And she doesn't do it now. So I thought, if I learned the swing. But it's so heavy, and I dropped it in the mud, and then it was too many days.
+~ Pip pulls a bundle out from under the step. It has a doll's blanket round it.
+- [afraid] Are you going to tell her it was me?
+* Not until you're ready. I promise. | kind | @promise:pip_secret,trust.pip+2,comfort.pip+1 | ->pip.bell.promise
+* I think you should tell her. I'll stand next to you. | honest | @respect.pip+1,trust.pip+1 | ->pip.bell.brave
+* I have to be honest with her, Pip. | honest | @trust.pip-1,respect.pip+1 | ->pip.bell.honest
+== pip.bell.promise prio=-1
+- [glad] Okay. Okay. Pinky. That's a real one, that's not a talking one.
+== pip.bell.honest prio=-1
+- [sad] Okay.
+- [shy] Can you say the bit about the laugh? Don't just say the bit about the taking.
+== pip.bell.brave prio=-1
+- [afraid] Next to me like how far?
+* This far. (Hold out a hand.) | kind | @bell.brave=1,comfort.pip+2 | ->pip.bell.brave2
+* Close enough to hear you breathe. | playful | @bell.brave=1,affection.pip+1 | ->pip.bell.brave2
+* You'd have to do the talking. | honest | @respect.pip+1 | ->pip.bell.brave3
+== pip.bell.brave2 prio=-1
+@ promise:pip_secret,go:pip:bell
+- [wide] Okay. You go first and I'll be behind the lamp. If she throws something I'm going to count to three and run.
+== pip.bell.brave3 prio=-1
+- [sad] I don't think I've got that many words. You take it. You decide.
+== pip.bell.later prio=28 ? quest.bell=3, item.clapper, !bell.brave
+- [shy] Did you give it back yet?
+* Not yet. Do you want to come with me? | kind | @bell.brave=1,comfort.pip+1 | ->pip.bell.brave2
+* Soon. | honest | ->pip.bell.soon
+== pip.bell.soon prio=-1
+- [calm] Soon is what I said. For eleven days.
+
+== pip.after.good prio=34 once ? quest.bell=102
+@ free:pip,affection.pip+1
+- [laugh] She let me hold the ROPE. My feet came off the ground! Eleven! I counted eleven rings and one was all me!
+- [glad] She does have the laugh. It's rusty. I heard it.
+== pip.after.honest prio=34 once ? quest.bell=100, !broke.pip_secret
+- [shy] She came to our door. She didn't shout. She asked if I wanted to see how a bell gets its inside.
+- [glad] You said the bit about the laugh. I could tell.
+@ trust.pip+2
+== pip.after.broken prio=34 once ? broke.pip_secret
+- [sad] You said pinky.
+* I did. I was wrong to break it. | sorry | @said.sorry.pip=1,trust.pip+1 | ->pip.after.broken2
+* She needed to know. | blunt | @trust.pip-1 | ->pip.after.broken3
+== pip.after.broken2 prio=-1
+- [sad] It turned out all right. But it wasn't your turn to make it turn out all right.
+== pip.after.broken3 prio=-1
+- [frown] Then you should've said no to the pinky. That's what no is for.
+== pip.after.repair prio=18 once ? broke.pip_secret, said.sorry.pip, affection.pip>=4
+- [calm] I decided something. I'm going to tell you a secret again. It's a small one. It's a practice one.
+- [shy] I'm scared of the big daisy. Don't tell the daisy.
+@ resentment.pip-2,trust.pip+1,repair:secret_broken
+
+== pip.chime.offer prio=30 ? offer.chime, seen.pip.first
+- [curious] Can I ask you a making question?
+- [shy] The nook's got no sound in it. Moss says a house with no sound forgets it's a house. And you live there now, sort of.
+- [glad] If you had three shells that don't match and some wax, you could make a chime. I'd do it but I'm not allowed the wax. Because of last time.
+* What happened last time? | curious | @affection.pip+1 | ->pip.chime.last
+* Three shells and wax. I'll make one. | kind | @quest.chime=1,affection.pip+1 | ->pip.chime.go
+* Maybe another day. | honest | @offer.chime=0 | ->pip.chime.no
+== pip.chime.last prio=-1
+- [shy] You know how Bastian hasn't got eyebrows on one side?
+* I'll handle the wax. | playful | @quest.chime=1,affection.pip+1 | ->pip.chime.go
+* I'll think about it. | honest | ->pip.chime.no
+== pip.chime.go prio=-1
+- [glad] Shells are at the pond where the ringing things swim! And wax is in the moth woods, the moths leave it, it's not stealing. Then you use the bench next to the fire.
+== pip.chime.no prio=-1
+- [calm] Okay. The nook'll wait. It's good at it.
+== pip.chime.done prio=36 ? quest.chime=1, item.chime
+~ You hold up the chime. Three shells turn, touch, and disagree.
+- [wide] It's terrible! It's so good!
+* It's for the nook. Come and listen to it whenever you like. | kind | @quest.chime=100,comfort.pip+2,affection.pip+1,mem:chime_nook:pip | ->pip.chime.nook
+* I thought you could give it to Orla. From you. | kind | @quest.chime=101,item.chime-1,affection.pip+2,affection.orla+1,mem:chime_orla:pip+orla,go:pip:bell | ->pip.chime.orla
+* You have it. You had the idea. | honest | @quest.chime=102,item.chime-1,affection.pip+3,mem:chime_pip:pip+tilly | ->pip.chime.pip
+== pip.chime.nook prio=-1
+- [glad] Whenever? Whenever is all of them!
+== pip.chime.orla prio=-1
+@ free:pip
+- [shy] She'll say it's flat.
+- [glad] She'll say it's flat and then she'll hang it up. I know her.
+== pip.chime.pip prio=-1
+~ Pip holds it in both arms, very still, so that it will not make a sound yet.
+- [shy] I'm going to wait till I'm home. So the first one's in my room.
+
+== pip.linnet prio=34 once ? frag.5, seen.pip.first
+- [curious] You look like you know something.
+* What do you remember about Linnet? | curious | ->pip.linnet2
+* Just tired. | honest | ->pip.linnet3
+== pip.linnet2 prio=-1
+@ trust.pip+1
+- [calm] She could whistle with her mouth full. Bastian said it was disgusting. He taught her.
+- [sad] She said if it ever went really dark, you don't look for the way out, you listen for it.
+== pip.linnet3 prio=-1
+- [calm] When I'm tired I say I'm just looking at the floor.
+
+== pip.act3 prio=21 once ? heart.lit
+- [wide] The bad bit's gone GREEN! I went to look! I wasn't allowed! There's grass!
+- [curious] And there's a big ugly one sitting at the edge of it. It's got ears. I waved. It took ages but it waved.
+
+== pip.errand.from prio=27 ? offer.errand, errand.from.pip, seen.pip.first
+- [calm] Can you carry a thing? It's {item}. It's for {to}. It's not a joke one.
+* What should I say when I hand it over? | curious | @quest.errand=1,item.parcel+1,errand.why=1,trust.pip+1 | ->pip.errand.why
+* I will take it right away. | kind | @quest.errand=1,item.parcel+1,errand.why=0,trust.pip+1 | ->pip.errand.go
+* I have my hands full today. | honest | @offer.errand=0 | ->pip.errand.no
+== pip.errand.why prio=-1
+- [shy] Well. It is because {why}.
+- [calm] You need not say so. But you may.
+== pip.errand.go prio=-1
+- [smile] Thank you! Don't look at it too much, it gets shy!
+== pip.errand.no prio=-1
+- [calm] Another day, then.
+== pip.errand.to prio=37 ? quest.errand=1, errand.to.pip
+~ You hold out {item}. It is from {from}.
+* This is for you. {from} sent it. | kind | @quest.errand=100,item.parcel-1,affection.pip+1,mem:errand_plain:pip | ->pip.errand.plain
+* {from} says it is because... well. Let me tell you why. | honest | ?errand.why | @quest.errand=101,item.parcel-1,affection.pip+2,trust.pip+1,mem:errand_why:pip | ->pip.errand.told
+== pip.errand.plain prio=-1
+- [curious] For me? Is it for keeping? I'm going to put it with my best things.
+== pip.errand.told prio=-1
+~ You say it the way {from} said it. "Because {why}."
+- [wide] {thanks}
+
+== pip.hub prio=0
+- [glad] Hi. I was just counting.
+-> pip.more
+== pip.more prio=-1
+- [curious] What do you want to do?
+* What are you counting? | curious | ->pip.count
+* You heard the bell, the night the lamp went out? | curious | ?!seen.pip.night | ->pip.night
+* What's Orla like? | curious | ?met.orla, !seen.pip.orla | ->pip.orla
+* Here, I made you something. (Felt charm) | kind | ?item.charm, !gave.pip.charm | @gave.pip.charm=1,item.charm-1,affection.pip+3,mem:charm_pip:pip+tilly | ->pip.charm
+* Any news? | playful | ->pip.news
+* See you later, Pip. | kind | ->pip.bye
+== pip.count prio=-1
+- [calm] Today it's doors. There's nineteen, if you count the one on the bird box.
+- [shy] If I know how many there are of something then I'd notice if one went missing.
+* That's a good reason. | kind | @comfort.pip+1 | ->pip.count2
+* Did something go missing? | curious | @comfort.pip+1 | ->pip.count2
+== pip.count2 prio=-1
+- [calm] There used to be twenty-two people at the fire in the evening. I don't count that one out loud.
+== pip.night prio=-1
+@ trust.pip+1
+- [shy] I'm not supposed to have been there. I was under the belfry. It's a good place, it's dry.
+- [calm] Everybody says it didn't ring. It did, though. It went whump. Like when you drop a pillow. It went whump, whump, whump, for ages.
+- [sad] I told them. They said I dreamed it. I don't dream pillows.
+* I believe you. | kind | @trust.pip+2,comfort.pip+1,mem:believed_pip:pip | ->pip.night2
+* Why would a bell go whump? | curious | @respect.pip+1 | ->pip.night2
+== pip.night2 prio=-1
+- [curious] Maybe it had something round it. I go whump too when I've got my winter coat on.
+== pip.orla prio=-1
+- [glad] She looks like she's cross but it's just her thinking face. It's the same face. You have to look at the hands.
+- If the hands are moving, she's fine.
+== pip.charm prio=-1
+~ Pip looks at the little felt lop. Pip looks at you. Pip puts it inside the scarf, where there turns out to be a pocket.
+- [glad] It's got one ear up. It's listening. It's a good one.
+== pip.news prio=-1
+- [glad] Dov's lop had a sneeze. Bastian made a bun shaped like Moss. Moss ate the head first.
+== pip.bye prio=-1
+- [glad] Bye! That's three byes today!
+
+== pip.hurt prio=12 ? resentment.pip>=4
+~ Pip is very busy with a pebble.
+* I'm sorry, Pip. | sorry | ?!said.sorry2.pip | @said.sorry2.pip=1,resentment.pip-1 | ->pip.hurt2
+* I'll let you be. | kind | @comfort.pip+1
+== pip.hurt2 prio=-1
+- [sad] Okay. I heard you. I'm not done yet, though.
+== pip.after.shell prio=34 once ? quest.bell=101
+- [shy] So she's got a shell one now. So nobody's looking for the other one.
+~ A pause, in which Pip looks at a step, and the space under the step.
+- [afraid] What if somebody knew where the other one was?
+* Then somebody could keep it warm until they were ready. | kind | @comfort.pip+2,trust.pip+2,seen.pip.clapper=1 | ->pip.after.shell2
+* Then somebody should take it back to her. | honest | @respect.pip+1,seen.pip.clapper=1 | ->pip.after.shell2
+== pip.after.shell2 prio=-1
+@ mem:pip_told:pip
+- [calm] It's in a blanket. It's very comfortable. I'll take it to her on a Tuesday. Tuesdays are brave.

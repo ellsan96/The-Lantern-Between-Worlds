@@ -1,0 +1,120 @@
+# The main story, the regions, and the six memories.
+quest home | The Smallest One | world | rescue | 9
+1@seedling | A seed the size of a loaf is shivering in the grass, all by itself. I could hold out my light.
+2@nest | It is following me. The others must live under the great daisy, by the south road.
+100 | Tumble is home. A dozen of them told me about it at once.
+quest sore | The Sore | world | story | 9
+1@fenna | The grass past the east bridge has forgotten how to be grass. Fenna watches it from the mill. She will know more.
+2@gnarl | Something walks in the Sore and stops when it is quiet. Go low, wake the buds, and find out what it is listening for.
+3@heart | The Listener is still. The old Heart Lamp stands in the dip behind it.
+100 | The Heart Lamp is burning. The Sore let go of the grass, one blade at a time.
+quest gate | Tell the Light | world | story | 8
+1@sanctuary | The Sanctuary roof is brighter since the lamp was lit. Somebody should go up there and say so.
+100 | Linnet is alive. The light has her asleep in its last warm room, and it is afraid of what is coming.
+
+text byworld.home.100 | Tumble reaches the nest
+text byworld.sore.100 | The heart lamp is lit
+
+near r_meadow start 60
+near r_village hearth 24
+@ mem:arrived:tilly
+~ Bellroot. The houses are seed pods, the doors are round, and every chimney leans a little toward its neighbour.
+near r_mill mill 20
+~ The Counting Mill. Somebody up there is saying numbers.
+near r_woods mothhome 34
+~ Under the great caps it is always a little bit evening. Things with soft wings are deciding whether you are a lamp.
+near r_pond pond 24
+~ The pond rings. Not the water. What is in it.
+near r_stones stones 14
+~ Four stones stand in a ring, humming, each on a different note. One of them seems to be waiting for you to begin.
+near r_sore sore_edge 16
+~ The grass ends here. It does not die. It just stops, like a sentence somebody walked away from.
+near r_sanct sanct_gate 16
+~ The Lumen Sanctuary. Far too big for anybody, with a step cut low, at the height of a child.
+near r_mesa mem_mesa 14
+~ Moss Table. There is an old cheese rind up here, and two flat places in the grass, side by side.
+
+near wake start 14 ? opening
+@ note:I woke up on a hill. There was a warm light below me in the grass.
+~ Something is glowing, down the path. It is about the size of a pear.
+near meet_tumble seedling 13 ? has.light, !quest.home
+@ quest.home=1
+~ A sound like a kettle that has lost its mother.
+near passed_tumble nest 30 ? has.light, !quest.home
+@ quest.home=1
+near home_after nest 14 ? done.home
+@ mem:tumble_home:pip+tilly
+~ The road goes on to the village. There is smoke, and somebody is burning a bun on purpose.
+near glide_hint start 30 ? has.light
+~ Hold jump in the air and your coat opens. It is not flying. It is falling with good manners.
+near dark_hint seedling 26 ? has.light, light<30
+~ Your lantern is getting tired. Woken flowers and warm fires fill it up again.
+
+near clue anywhere 1 again ? quest.bell=1, bell.clue
+@ quest.bell=2
+near keep_secret anywhere 1 again ? open.pip_secret, done.bell
+@ keep:pip_secret
+near keep_bell anywhere 1 again ? open.orla_bell, done.bell
+@ keep:orla_bell
+near six_bell hearth 90 again ? done.bell, hour=18
+@ bigbell
+near first_six hearth 40 ? done.bell, hour=18
+~ Six o'clock. In every window, somebody stops what they are doing, and then goes on doing it a little more gently.
+
+near sore_grows hearth 30 ? quests.done>=2, met.orla, met.bastian, met.fenna, act<2
+@ act=2,quest.sore=1,weather:fog,sfx:Moan
+~ The wind turns. Every flame in the square leans west, all together, as if something in the east had breathed in.
+~ On the hill, the mill has stopped counting.
+near sore_early sore_edge 30 ? act<2
+~ This place does not know you yet. The people in the village might.
+near calm_step anywhere 1 again ? listener.calm, quest.sore>=1, quest.sore<3
+@ quest.sore=3
+near hint_listener sore_edge 34 ? act>=2, !listener.calm
+~ It turns its head whenever something calls slowly. It flinches whenever something calls fast.
+near after_heart anywhere 1 ? cine.heart, heart.lit
+@ quest.gate=1,weather:petals,listener,mem:lamp_relit:fenna+bastian+orla+pip+tilly+moss+dov
+~ Far off, across the whole valley, windows are being opened.
+near part_end hearth 16 ? done.gate
+@ save
+~ They have pulled another log up to the fire. Nobody says who it is for. Everybody walks around it.
+~ In the north, under a round roof, somebody is asleep. And past the last hill in the east, very quietly, something opens its hand.
+
+near quiet_nook nook 7 ? nook.mine
+~ The door does not creak. It clears its throat.
+near truth_all anywhere 1 ? truth.whole
+@ note:All of them were right. The bell rang and nobody could hear it. Fenna ran because she was asked to. Bastian thought somebody else had gone. And Linnet carried the light.
+~ Six memories, and there is nobody in them to be angry with. That is almost harder.
+
+memory arrived | 1 | shared | A Wanderkin with a mended lantern came down from the south.
+memory tumble_home | 2 | shared | I brought the lost rollseed back to its family.
+memory gave_nook | 2 | shared | Moss gave me the nook.
+memory lamp_relit | 5 | shared | I lit the Heart Lamp again.
+memory linnet_lives | 5 | private | I know that Linnet is alive.
+
+text frag.1 | A foundry, long ago, and gold light on two faces. A man hums five notes while a young woman pours bronze. "There," he says. "Now if you can't see us, you can still hear which way home is." She tells him he is flat. He is. She keeps it.
+text frag.1.short | Orla and Wen, the day they cast the great bell.
+text frag.2 | Two friends on a flat rock, with a cheese between them. "If it ever goes really dark," says the one with flour on her sleeve, "I'll listen for the bell and run toward it." The other counts the seconds to the village and back. "You'd make it," she says. "I timed you."
+text frag.2.short | Fenna and Linnet had an agreement about the bell.
+text frag.3 | From up here, that night, the lamps go out one after another like somebody closing their eyes. In a lit doorway stands a man with a tray. He looks at the belfry. He looks at the neighbours. He is quite sure that somebody has already gone.
+text frag.3.short | Bastian saw it happen, and thought somebody else had gone for help.
+text frag.4 | A narrow stair. A rope. She pulls, and pulls, and the great bell swings, and it says: whump. There is felt around the clapper, tied that morning with red thread, because a ringer has died. She does not look up. She pulls until her hands open.
+text frag.4.short | Orla did ring the bell. It was still wrapped for mourning.
+text frag.5 | A small woman with flour on her sleeve stands under a dying lamp with her head on one side, listening. She waits as long as there is any light to wait in. Then she says "well, that's annoying," cups the last ember in both hands, and turns north, to where there is no road.
+text frag.5.short | Linnet did not run. She carried the last ember north.
+text frag.6 | After she has gone, the lamp is cold and nothing moves. But the listening is still there. She left it behind, the way you leave a chair pulled out. Night after night it goes on, with nobody in it. One night it stands up.
+text frag.6.short | The Listener is what was left of the waiting.
+text mural | Old clay figures, holding hands in a ring. The middle has worn away. Perhaps it looks different by a brighter light.
+text mural.lit | In your light the worn place fills with gold. The figures are not guarding the light. They are handing it round, and every one of them is a little bit made of it. At the edge, one small figure has its hand out to somebody who has not been added yet.
+text listener.sit | You sit beside it. It smells of rain and old cupboards. Its breathing is very slow, and after a while so is yours.
+text listener.sit.bell | You sit beside it. When the bell goes in the village, six slow notes across the water, its ears come up like two old flags.
+
+cine opening
+shot 0 48 30 | 0 132 27 | 7 | There is a light at the middle of the Betweenlands. It was there before the hills had names.
+shot -14 -42 15 | 0 4 5 | 7 | It remembers every cup carried, every door held, every word kept. That is what it is made of.
+shot 66 40 17 | 98 78 0 | 7 | A year ago, in the east, a lamp went out. Nobody in Bellroot agrees about why.
+shot 6 -126 12 | 0 -117 8.2 | 6 | And on a hill in the south, somebody small woke up, and did not know yet that it mattered.
+cine heart
+shot 88 68 4 | 98 78 1.5 | 6 | For a moment nothing happens. Then the old lamp breathes in.
+shot 70 46 14 | 96 76 0 | 7 | The dark does not run away. It lets go. It has been holding on to this place for such a long time.
+shot 30 22 16 | 98 78 2 | 6 | In Bellroot, a baker puts down a tray.
+shot 0 60 30 | 0 132 28 | 6 | And in the north, under the round roof, something that had stopped listening turns its head.
