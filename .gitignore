@@ -13,6 +13,6 @@ Lantern/Tools/setup_result.txt
 __pycache__/
 *.pyc
 Art/Preview/
-# the design document stays private until its owners decide otherwise
-*.docx
+# the working copy of the design document; the published one is in Docs/
+/*.docx
 ~$*

@@ -4,7 +4,7 @@ A small, handmade-looking adventure about a lantern, a village of clay people, a
 
 ![The village square](Pictures/village_fixed.png)
 
-[Watch the 10 second trailer](Pictures/trailer.mp4) · [How to play](HOW%20TO%20PLAY.md) · [Roadmap](ROADMAP.md) · [Authors](AUTHORS.md)
+[Watch the 10 second trailer](Pictures/trailer.mp4) · [How to play](HOW%20TO%20PLAY.md) · [Roadmap](ROADMAP.md) · [Design document](Docs/Lantern_Between_Worlds_Design_Document.docx) · [Authors](AUTHORS.md)
 
 ## Made by
 
