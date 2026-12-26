@@ -8,7 +8,7 @@ A small, handmade-looking adventure about a lantern, a village of clay people, a
 
 ## Made by
 
-**Sara Sanjabi** ([@elsan96](https://github.com/elsan96)) and **Mina Aliakbari**
+**Sara Sanjabi** ([@elsan96](https://github.com/elsan96)) and **Mina Aliakbari** ([@minaliakbary](https://github.com/minaliakbary))
 
 The game belongs to both of us equally.
 
