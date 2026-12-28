@@ -109,7 +109,7 @@ void ABetweenlands::OnCommand(const FString& C, const TArray<FString>& A)
 void ABetweenlands::Tick(float Dt)
 {
 	Super::Tick(Dt); Dt = FMath::Min(Dt, .1f); ULanternStory* S = St(); if (!S || !S->S) return;
-	if (!bFreezeTime) { S->S->Hour += Dt * 24 / DaySeconds * TimeScale; if (S->S->Hour >= 24) { S->S->Hour -= 24; S->NewDay(); } }
+	if (!bFreezeTime) { const AWanderer* Me = GetNetMode() == NM_Standalone ? Cast<AWanderer>(UGameplayStatics::GetPlayerPawn(this, 0)) : nullptr; S->S->Hour += Dt * 24 / DaySeconds * TimeScale * (Me && Me->bSitting && HollowGoal < .5f ? 18 : 1);	/* the hours pass quickly by the fire */ if (S->S->Hour >= 24) { S->S->Hour -= 24; S->NewDay(); } }
 	SoreR = FMath::FInterpConstantTo(SoreR, SoreGoal, Dt, 420); HollowAll = FMath::FInterpConstantTo(HollowAll, FMath::Max(HollowGoal, HollowPush), Dt, .16f); SkyTick(Dt); WeatherTick(Dt); SoundTick(Dt);
 	const float T = GetWorld()->GetTimeSeconds(); if (Blades) { FRotator R = Blades->GetComponentRotation(); R.Roll = Clay::Step(T, 12) * 26 * WindNow; Blades->SetWorldRotation(R); }
 	TArray<FTransform> X; X.Reserve(Bits.Num()); for (FBit& B : Bits) { if (B.Life > 0) { B.Life -= Dt; B.V *= 1 - 1.6f * Dt; B.V.Z += 22 * Dt; B.P += B.V * Dt; X.Add(FTransform(FQuat::Identity, B.P, FVector(B.Size * FMath::Sin(PI * FMath::Clamp(B.Life / B.Long, 0.f, 1.f)) + .01f))); } else X.Add(FTransform(FQuat::Identity, FVector(0, 0, -20000), FVector(.01f))); } if (BitsI) BitsI->BatchUpdateInstancesTransforms(0, X, true, true, true);

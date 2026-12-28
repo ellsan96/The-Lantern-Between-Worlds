@@ -111,7 +111,8 @@ public:
 	bool Night() const { return S->Hour >= 20.5f || S->Hour < 5.5f; }
 
 	// ---- the quest director
-	void Direct();
+	/** bTop: keep what is already being asked and only fill the empty places. */
+	void Direct(bool bTop = false);
 	bool Valid(const FQuest& Q, FString* Why = nullptr) const;
 	int32 Generate(FName Kind);
 	void NewDay();

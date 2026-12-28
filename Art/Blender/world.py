@@ -3,7 +3,7 @@ from props import *
 import json
 G=lambda x,y,cx,cy,r:np.exp(-((x-cx)**2+(y-cy)**2)/r**2)
 S=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
-STREAM=[(62,104,8.2),(56,82,7.2),(47,52,5.6),(39,26,4.0),(38,8,3.2),(35,-14,2.6),(37,-36,1.9),(48,-56,1.2),(60,-72,1.0),(82,-88,.9),(99,-99,.6),(106,-106,-14),(108,-108,-45)]
+STREAM=[(62,104,4.15),(56,82,3.95),(47,52,3.7),(39,26,3.42),(38,8,3.2),(35,-14,2.6),(37,-36,1.9),(48,-56,1.2),(60,-72,1.0),(82,-88,.9),(99,-99,.6),(106,-106,-14),(108,-108,-45)]
 PATHS=[[(0,-116),(3,-98),(-4,-80),(2,-62),(-2,-42),(0,-22),(0,-7)],[(-2,-42),(-24,-50),(-42,-58),(-56,-64)],[(0,-7),(-7,0),(-22,5),(-45,8),(-70,16),(-96,24)],[(0,-7),(7,1),(22,6),(33,8),(43,8),(56,24),(68,42),(79,58)],[(-7,0),(0,8),(-3,28),(-6,58),(0,88),(0,108),(0,122)],[(2,-62),(20,-74),(40,-90)],[(-14,-14),(-7,-10),(0,-7)],[(-15,9),(-7,0)],[(12,7),(7,1)],[(15,-8),(7,-6),(0,-7)],[(4,16),(0,8)]]
 def segd(x,y,P,k=2):
     """distance to a line of points, plus the third value blended along it"""
@@ -19,7 +19,8 @@ def smooth(P,n=6):
         a,b,c,d=Q[i:i+4]
         for t in np.linspace(0,1,n,endpoint=False): o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
     return [tuple(p) for p in o]+[tuple(P[-1])]
-ST=smooth(STREAM); PT=[smooth(p) for p in PATHS]
+ST=smooth(STREAM); ST=[(p[0],p[1],min(q[2] for q in ST[:i+1])) for i,p in enumerate(ST)];   # water never runs uphill
+PT=[smooth(p) for p in PATHS]
 def R(a): return 150+9*np.sin(3*a+.6)+6*np.sin(5*a+1)+3*np.sin(9*a)
 def pathd(x,y): return np.minimum.reduce([segd(x,y,p)[0] for p in PT])
 def H(x,y):
@@ -27,7 +28,8 @@ def H(x,y):
     for cx,cy,r,z in ((-62,-68,20,11),(0,-120,17,5),(-30,-100,16,4.5),(52,-108,15,4),(-120,-30,22,6),(-112,70,26,7),(-55,75,24,6),(100,10,24,6),(108,-40,20,5),(30,72,18,4),(110,100,20,5),(-60,115,22,6)): h=h+z*G(x,y,cx,cy,r)
     h=h+(3.4-h)*S((38-np.hypot(x,y))/14)               # the village stands on level ground
     d,w=segd(x,y,ST,3); h=h+((w-.55)-h)*np.exp(-(d/4.6)**4)*1.0; h=h+((w+.35)-h)*np.exp(-(d/9.5)**4)*(d>0)*.75*(1-np.exp(-(d/4.6)**4))
-    p=np.hypot(x-60,y+72); h=np.where(p<22,h+(1.0-.62-h)*S((14.5-p)/5),h)   # pond
+    h=h+np.maximum(w+.45-h,0)*S((d-2.5)/1.5)*S((19-d)/11)       # the banks are always higher than the water
+    p=np.hypot(x-60,y+72); h=np.where(p<22,h+(1.0-.62-h)*S((18.5-p)/8),h); h=h+np.maximum(1.4-h,0)*S((p-12.3)/1.0)*S((25-p)/8)*S((d-2.9)/1.2)   # pond
     s=np.hypot(x-98,y-78); h=h+(1.5-4.5*S((22-s)/20)-h)*S((36-s)/12)          # the Sore
     n=np.hypot(x,y-132); h=h+(17-h)*S((30-n)/14); r=np.abs(x)/7; k=S((y-82)/30)*(y<122); h=np.where((r<1.6)&(y>78)&(y<124),h+((3.6+13.4*S((y-80)/30))-h)*S(1.6-r)*S((y-78)/6),h)
     m=np.hypot(x+62,y+68); h=h+(14.6-h)*S((11-m)/6)
@@ -36,7 +38,7 @@ def terrain():
     c=Clay('Terrain'); NR,NA=170,660; A=np.linspace(0,2*np.pi,NA,endpoint=False); T=(np.arange(NR)/(NR-1))**.86; a,t=np.meshgrid(A,T); r=t*R(a); x=(r*np.cos(a)).ravel(); y=(r*np.sin(a)).ravel(); z=H(x,y); edge=S((t.ravel()-.955)/.045); z=z-edge*2.6
     n=noise(np.stack([x,y,0*x],1),.05,3)[:,None]; n2=noise(np.stack([x,y,0*x],1),.5,5)[:,None]; mix=lambda a,b,k:a+(b-a)*np.clip(k,0,1)
     g=mix(rgb('#a5d191'),rgb('#c5dd96'),.5+n*.7); g=mix(g,rgb('#92c8a0'),.35*n2-.05); wood=S((np.hypot(x+100,y-22)-46)/-18)[:,None]; g=mix(g,mix(rgb('#6fae9c'),rgb('#7d9fae'),.5+n),wood)
-    north=S((26-np.hypot(x,y-132))/8)[:,None]; g=mix(g,rgb('#efe0c6'),north); d,_=segd(x,y,ST,3); pond=np.maximum(np.hypot(x-60,y+72)-13,0); d=np.minimum(d,pond+1); g=mix(g,rgb('#ecd8b2'),S((6.4-d+n2[:,0])/2.4)[:,None]); g=mix(g,rgb('#9cc4bd'),S((2.6-d)/1.4)[:,None])
+    north=S((26-np.hypot(x,y-132))/8)[:,None]; g=mix(g,rgb('#efe0c6'),north); d,_=segd(x,y,ST,3); q=np.hypot(x-60,y+72); d=np.minimum(d,np.where(q<12,1,2.7+np.maximum(q-12.4,0))); g=mix(g,rgb('#ecd8b2'),S((6.4-d+n2[:,0])/2.4)[:,None]); g=mix(g,rgb('#9cc4bd'),S((2.6-d)/1.4)[:,None])
     pd=pathd(x,y); g=mix(g,rgb('#ecc9a8'),S((1.75-pd+.35*n2[:,0])/.7)[:,None]); plaza=np.hypot(x,y-0); g=mix(g,rgb('#eccfb0'),S((8.6-plaza+n2[:,0])/1.2)[:,None]); g=mix(g,rgb('#d9b69c'),edge[:,None]*.9)
     V=[np.stack([x,y,z],1)]; C=[g]; F=[(i*NA+j,i*NA+(j+1)%NA,(i+1)*NA+(j+1)%NA,(i+1)*NA+j)[::-1] for i in range(1,NR-1) for j in range(NA)]; F=[f[::-1] for f in F]; F=[(0,NA+j,NA+(j+1)%NA) for j in range(NA)]+[(i*NA+j,(i+1)*NA+j,(i+1)*NA+(j+1)%NA,i*NA+(j+1)%NA) for i in range(1,NR-1) for j in range(NA)]
     c.add(V[0],F,g,marble=.03); q=np.linspace(0,1,16)[:,None]; rr=R(A)*(1-q)**.75*(1+.05*np.sin(7*A+q*9)*q)+.0; zz=(H(R(A)*np.cos(A),R(A)*np.sin(A))-2.6)*(1-q)-62*q**1.15+3*np.sin(11*A+q*13)*q
@@ -44,8 +46,8 @@ def terrain():
 def water():
     c=Clay('Stream'); P=np.array(ST); T=np.gradient(P[:,:2],axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); W_=7; V=[]; 
     for i in range(len(P)):
-        for k in range(W_): u=(k/(W_-1)-.5)*7.4; V.append((P[i,0]+N[i,0]*u,P[i,1]+N[i,1]*u,P[i,2]))
-    F=[(i*W_+k,(i+1)*W_+k,(i+1)*W_+k+1,i*W_+k+1)[::-1] for i in range(len(P)-1) for k in range(W_-1)]; c.add(V,[f[::-1] for f in F],'#86c5d2',mat='Water'); c.lathe([(.01,1.0),(7,1.0),(13.5,1.0)],'#86c5d2',(60,-72,0),mat='Water',seg=40,smooth=1,lump=0); return c
+        for k in range(W_): u=(k/(W_-1)-.5)*7.4; x,y=P[i,0]+N[i,0]*u,P[i,1]+N[i,1]*u; V.append((x,y,P[i,2]-2.6*float(S((np.hypot(x,y)/R(np.arctan2(y,x))-.955)/.045))))
+    F=[(i*W_+k,(i+1)*W_+k,(i+1)*W_+k+1,i*W_+k+1)[::-1] for i in range(len(P)-1) for k in range(W_-1)]; c.add(V,[f[::-1] for f in F],'#86c5d2',mat='Water'); c.lathe([(.01,1.0),(7,1.0),(13.5,1.0)],'#86c5d2',(60,-72,0),mat='Water',seg=40,smooth=1,lump=0); c.lathe([(.01,0),(2,0),(3.7,0)],'#86c5d2',(ST[0][0],ST[0][1],ST[0][2]-.01),mat='Water',seg=30,smooth=1,lump=0); return c   # the spring where it begins
 @model
 def Mesa():
     c=Clay('Mesa'); c.blob((0,0,1.7),(3.6,3.2,2.9),'#bdb0b8',p=4.2,n=18,mat='Rock',lump=.05,dents=10); c.blob((0,0,4.5),(3.3,2.9,.3),'#a9d68f',p=3.6,n=12); return c
@@ -78,7 +80,7 @@ def layout():
     for i,(x,y) in enumerate(((-55,-73),(-66,-76.5),(-70,-64))): put('VanePost',x,y,r=.8); spot(f'vane{i}',x,y,0,H(x,y)+1.4)
     spot('updraft',-70,-74); put('Islet',-86,-96,20,1.15,25); put('Tree1',-87.5,-97,0,.8,24.9); put('Flower2',-85,-94.5,0,1.4,24.95); spot('mem_islet',-85.5,-95.5,0,25.9)
     # moss wall and mesa
-    put('Mesa',-92,-22,20,1.25,H(-92,-22)-.6,r=6); a=math.radians(20); put('MossWall',-92+4.3*math.cos(a),-22+4.3*math.sin(a),20,1.28,H(-92,-22)-.7); spot('mosswall',-92+7*math.cos(a),-22+7*math.sin(a),200); spot('mem_mesa',-92,-22,0,H(-92,-22)+6.1)
+    put('Mesa',-92,-22,20,1.25,H(-92,-22)-.6,r=6); a=math.radians(20); put('MossWall',-92+4.75*math.cos(a),-22+4.75*math.sin(a),20,1.28,H(-92,-22)-.7); spot('mosswall',-92+7*math.cos(a),-22+7*math.sin(a),200); spot('mem_mesa',-92,-22,0,H(-92,-22)+6.1)
     # moth woods
     for x,y,s in ((-100,24,1.2),(-118,8,1),(-112,44,1.05),(-84,40,.95),(-86,2,.9),(-128,28,1)): put('MothTree',x,y,RS.rand()*360,s,r=4)
     L['MothTree'][0][3]=-10.; spot('mothhome',-94.5,23,180); z=float(H(-100,24)); SP['mem_canopy']=[-100,24,z+9.9,0]

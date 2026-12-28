@@ -2,5 +2,5 @@
 
 The Lantern Between Worlds is made and owned together, in equal parts, by:
 
-* Sara Sanjabi (GitHub: @elsan96)
+* Sara Sanjabi (GitHub: @ellsan96)
 * Mina Aliakbari (GitHub: @minaliakbary)

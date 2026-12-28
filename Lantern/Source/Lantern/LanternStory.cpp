@@ -179,6 +179,7 @@ int32 ULanternStory::Do(const TArray<FEffect>& E)
 		const FString N = X.Var.ToString(); FName Var = X.Var; FString Dim, Who; const bool bFeel = N.Split(TEXT("."), &Dim, &Who) && Algo::Find(Dims, FName(*Dim)); const int32 Old = V(Var); int32 New = X.Op == '+' ? Old + X.Value : X.Op == '-' ? Old - X.Value : X.Value;
 		if (bFeel) { New = FMath::Clamp(New, -10, 10); if (Dim != TEXT("familiarity")) { const int32 D = (New - Old) * (Dim == TEXT("resentment") ? -1 : 1); Felt.FindOrAdd(FName(*Who)) += D; if (FName(*Who) == Talking) Mood += D; } }
 		if (N.StartsWith(TEXT("quest.")) && New != Old) { const FQuest* Q = Quest(FName(*N.Mid(6))); S->Vars.Add(Var, New); if (ShareVar) ShareVar(Var, New); if (Q) { Set(FName(*(TEXT("offer.") + Q->Id.ToString())), 0); OnCommand.Broadcast(New >= 100 ? TEXT("questdone") : Old == 0 ? TEXT("queststart") : TEXT("queststep"), { Q->Id.ToString() }); if (New >= 100) { if (Q->Id == TEXT("errand")) Set(FName(*FString::Printf(TEXT("errand.did.%d"), V(TEXT("errand.which")))), 1); Set(TEXT("lastkind"), GetTypeHash(Q->Kind) & 0xffff); Add(TEXT("quests.done"), 1); Direct(); } } OnChanged.Broadcast(); continue; }
+		if (N.StartsWith(TEXT("offer.")) && !New && Old) Set(FName(*(TEXT("refused.") + N.Mid(6))), S->Day);
 		Set(Var, New);
 	}
 	for (const auto& F : Felt) if (F.Value) OnFeeling.Broadcast(F.Key, F.Value); return Mood;
@@ -217,17 +218,19 @@ bool ULanternStory::Valid(const FQuest& Q, FString* Why) const
 	return true;
 }
 /** Chooses who has something on their mind today, from who they are, what happened and how things stand with the player. */
-void ULanternStory::Direct()
+void ULanternStory::Direct(bool bTop)
 {
 	if (bGuest) return;	// the host decides what is asked today
-	struct FPick { const FQuest* Q; float Score; }; TArray<FPick> P; int32 Open = 0; FRandomStream R(S->Day * 77 + V(TEXT("quests.done")) * 13 + V(TEXT("run"))); TSet<FName> Busy;
+	struct FPick { const FQuest* Q; float Score; }; TArray<FPick> P, No; int32 Open = 0, Asked = 0; FRandomStream R(S->Day * 77 + V(TEXT("quests.done")) * 13 + V(TEXT("run"))); TSet<FName> Busy;
 	for (const FQuest& Q : Quests)
 	{
-		const FName Var(*(TEXT("quest.") + Q.Id.ToString())); const int32 St = V(Var); if (St > 0 && St < 100) { ++Open; Busy.Add(Q.Who); continue; } if (Q.Who == TEXT("world")) continue; Set(FName(*(TEXT("offer.") + Q.Id.ToString())), 0); if ((St >= 100 && !Q.bRepeat) || (St >= 100 && V(FName(*(TEXT("rested.") + Q.Id.ToString()))) == S->Day) || !Test(Q.Offer) || !Valid(Q)) continue;
-		const FString W = Q.Who.ToString(); float Sc = Q.Weight + R.FRandRange(0, 1.5f); Sc += FMath::Min(3, V(FName(*(TEXT("trust.") + W)))) * .5f - V(FName(*(TEXT("resentment.") + W))) * .5f; if ((GetTypeHash(Q.Kind) & 0xffff) == V(TEXT("lastkind"))) Sc -= 2; P.Add({ &Q, Sc });
+		const FString I = Q.Id.ToString(); const FName Var(*(TEXT("quest.") + I)), Of(*(TEXT("offer.") + I)); const int32 St = V(Var); if (St > 0 && St < 100) { ++Open; Busy.Add(Q.Who); continue; } if (Q.Who == TEXT("world")) continue; const float Luck = R.FRandRange(0, 1.5f);
+		if (bTop && V(Of)) { ++Asked; Busy.Add(Q.Who); continue; } Set(Of, 0); if ((St >= 100 && !Q.bRepeat) || (St >= 100 && V(FName(*(TEXT("rested.") + I))) == S->Day) || !Test(Q.Offer) || !Valid(Q)) continue;
+		const FString W = Q.Who.ToString(); float Sc = Q.Weight + Luck; Sc += FMath::Min(3, V(FName(*(TEXT("trust.") + W)))) * .5f - V(FName(*(TEXT("resentment.") + W))) * .5f; if ((GetTypeHash(Q.Kind) & 0xffff) == V(TEXT("lastkind"))) Sc -= 2; (V(FName(*(TEXT("refused.") + I))) == S->Day ? No : P).Add({ &Q, Sc });
 	}
-	P.Sort([](const FPick& A, const FPick& B) { return A.Score > B.Score; }); int32 Room = FMath::Max(1, 4 - Open);
-	for (const FPick& X : P) { if (Room <= 0) break; if (Busy.Contains(X.Q->Who)) continue; if (X.Q->Id == TEXT("errand") && !Generate(TEXT("errand"))) continue; if (X.Q->Id == TEXT("lost")) Generate(TEXT("lost")); Busy.Add(X.Q->Who); Set(FName(*(TEXT("offer.") + X.Q->Id.ToString())), 1); --Room; }
+	auto By = [](const FPick& A, const FPick& B) { return A.Score > B.Score; }; P.Sort(By); No.Sort(By); int32 Room = FMath::Max(1, 4 - Open) - Asked;
+	auto Offer = [&](const TArray<FPick>& L) { for (const FPick& X : L) { if (Room <= 0) break; if (Busy.Contains(X.Q->Who)) continue; if (X.Q->Id == TEXT("errand") && !Generate(TEXT("errand"))) continue; if (X.Q->Id == TEXT("lost")) Generate(TEXT("lost")); Busy.Add(X.Q->Who); Set(FName(*(TEXT("offer.") + X.Q->Id.ToString())), 1); --Room; ++Asked; } };
+	Offer(P); if (!Asked && !Open) { Room = 1; Offer(No); }	// a "not today" is respected, unless it would leave the player with nothing at all
 }
 /** Fills in a template with things that exist, and only things that exist. */
 int32 ULanternStory::Generate(FName Kind)

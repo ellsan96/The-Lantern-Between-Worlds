@@ -20,13 +20,15 @@ void AThing::BeginPlay()
 {
 	Super::BeginPlay(); Base = GetActorLocation(); Start = GetActorRotation(); if (!Model.IsEmpty()) Body->SetStaticMesh(Clay::Mesh(Model)); const bool bSolid = Kind == EThing::Stone || Kind == EThing::Step || Kind == EThing::Heart || Kind == EThing::Vane || Group == TEXT("bowl") || Group == TEXT("winch") || Group == TEXT("stone"); if (bSolid) Body->SetCollisionProfileName(TEXT("BlockAll")); else Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	if (Kind == EThing::Lamp) Light->SetRelativeLocation(FVector(62, 0, 195)); if (Kind == EThing::Bud) Light->SetRelativeLocation(FVector(0, 0, 100)); if (Kind == EThing::Heart) Light->SetRelativeLocation(FVector(0, 0, 260)); if (Kind == EThing::Hearth) Light->SetRelativeLocation(FVector(0, 0, 70)); if (Kind == EThing::Lamp) if (AActor* L = Lands) { (void)L; }
-	Bob = FMath::FRand() * 6; Turn = Kind == EThing::Vane ? float((GetTypeHash(Id) % 5) * 45 + 90) : 0; Refresh(); if (Kind == EThing::Step) { Shown = 0; SetActorScale3D(FVector(.01f)); SetActorEnableCollision(false); }
+	Bob = FMath::FRand() * 6; Unturn(); Refresh(); if (Kind == EThing::Step) { Shown = 0; SetActorScale3D(FVector(.01f)); SetActorEnableCollision(false); }
 }
 bool AThing::Active() const
 {
 	switch (Kind) { case EThing::Pickup: return S()->S->Day >= Var(); case EThing::Memory: return !Var() && (Number == 5 ? S()->V(TEXT("stones.solved")) : Number == 6 ? S()->V(TEXT("heart.lit")) : 1); case EThing::Spark: return !S()->V(TEXT("has.light")); case EThing::Clapper: return S()->V(TEXT("quest.bell")) >= 1 && S()->V(TEXT("quest.bell")) < 100 && !S()->V(TEXT("bell.clue")); case EThing::Ember: return !S()->V(TEXT("fallen")) || S()->V(TEXT("restored")); case EThing::Gate: case EThing::Bell: return false; case EThing::Way: return Lands->Way && Lands->Way->Shown(this); default: return true; }
 }
 void AThing::SetOn(bool b) { SetActorHiddenInGame(!b); if (Kind == EThing::Pickup || Kind == EThing::Memory || Kind == EThing::Spark) SetActorEnableCollision(false); }
+/** The tin fish start every journey looking the wrong way, each a different one. */
+void AThing::Unturn() { Turn = 0; FVector T; if (Kind == EThing::Vane && S()->Spot(TEXT("mem_islet"), T)) Turn = (T - Base).Rotation().Yaw + 90 + 45 * (Id.ToString().Right(1)[0] - TEXT('0')); }
 void AThing::Refresh()
 {
 	SetOn(Active()); if (Kind == EThing::Bud) Body->SetStaticMesh(Clay::Mesh(Var() ? TEXT("GlowBloom") : TEXT("GlowBud"))); if (Kind == EThing::Vane && S()->V(TEXT("updraft"))) { FVector T; S()->Spot(TEXT("mem_islet"), T); Turn = (T - Base).Rotation().Yaw; }

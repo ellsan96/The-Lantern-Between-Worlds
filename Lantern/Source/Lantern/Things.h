@@ -16,7 +16,7 @@ public:
 	void Refresh(); bool Active() const; float Reach() const { return Kind == EThing::Stall || Kind == EThing::Hearth || Kind == EThing::Mural || Kind == EThing::Ember ? 260 : Kind == EThing::Heart || Group == TEXT("give") ? 330 : Kind == EThing::Way ? 230 : 175; }
 	void Ring(bool bByPlayer);
 	EThing Kind = EThing::Pickup; FName Id, Group; FString Model; int32 Number = 0; UPROPERTY() TObjectPtr<ABetweenlands> Lands; UPROPERTY() TObjectPtr<UStaticMeshComponent> Body; UPROPERTY() TObjectPtr<UPointLightComponent> Light;
-	float Shown = 0, Hold = 0, Turn = 0; FVector Base; static FString ItemName(const FString& M);
+	void Unturn(); float Shown = 0, Hold = 0, Turn = 0; FVector Base; static FString ItemName(const FString& M);
 private:
 	ULanternStory* S() const; int32 Var(const TCHAR* P = TEXT("")) const; void SetVar(int32 V, const TCHAR* P = TEXT("")); float Bob = 0, Glowing = 0, Clock = 0; int32 Heard = 0, Wrongs = 0, Playing = -1; float PlayClock = 0; FRotator Start; void SetOn(bool b);
 	void StonesPlay(); void StonesHear(int32 N);
